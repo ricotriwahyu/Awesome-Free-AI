@@ -1,5 +1,14 @@
 const $ = selector => document.querySelector(selector);
 const query = $('#find'), feature = $('#feature');
+const task = $('#task'), cardless = $('#cardless');
+const chosen = new Set();
+const useCases = {
+  coding: [m => m.coding || (m.tools && m.reasoning), 'Coding: code-focused models first, then reasoning models with tool calling.'],
+  reasoning: [m => m.reasoning, 'Reasoning: routes with documented reasoning support.'],
+  vision: [m => m.vision, 'Vision: models that accept image inputs. Check media costs with the provider.'],
+  translation: [m => m.translation || /sea-lion|translate/i.test(m.id), 'Translation: specialized translation or regional multilingual models. Check Evaluation for Command A Translate.'],
+  agents: [m => m.tools, 'Agents: routes with advertised tool calling. Verify your client’s tool format.'],
+};
 const tiers = {free:'Free tier', monthly:'Monthly credits', evaluation:'Evaluation', trial:'One-time trials', local:'Local', all:'All routes'};
 const params = new URLSearchParams(location.search);
 let catalog, provider = params.get('provider') || '', tier = params.get('tier'), limit = 20;
@@ -58,6 +67,7 @@ function providerCard(id, info) {
   actions.append(node('code',info.base),copy('Copy base URL',info.base),copy(`Prefix: ${prefix}`,prefix));
   const links = node('div','','links');
   links.append(external('Limits ↗',info.docs));
+  links.append(external(`Card: ${info.card} ↗`,info.cardSource));
   if (!info.custom) links.append(external('9Router ↗',catalog.registry + id + '.js'));
   const feed = catalog.feeds[id];
   if (feed) links.append(external(`Catalog · ${feed.checked || 'unavailable'} ↗`,feed.url));
@@ -79,13 +89,17 @@ function render(more = false) {
   if (tier !== 'free' || provider) state.set('tier',tier);
   if (provider) state.set('provider',provider);
   if (feature.value) state.set('feature',feature.value);
+  if (task.value) state.set('task',task.value);
+  if (cardless.checked) state.set('card','no');
   if (query.value.trim()) state.set('q',query.value.trim());
   history.replaceState(null,'',location.pathname + (state.size ? '?' + state : '') + location.hash);
   for (const button of $('#tiers').children) button.setAttribute('aria-pressed',button.value === tier);
-  const byTier = catalog.models.filter(m => tier === 'all' || tier === m.tier);
+  const byTier = catalog.models.filter(m => (tier === 'all' || tier === m.tier) &&
+    (!cardless.checked || catalog.providers[m.provider].card === 'No') &&
+    (!task.value || useCases[task.value][0](m)));
   for (const b of $('#providers').children) {
     const count = b.value ? byTier.filter(m => m.provider === b.value).length : byTier.length;
-    b.querySelector('small').textContent = count || (b.value ? tiers[catalog.providers[b.value].tier || 'free'] : '0');
+    b.querySelector('small').textContent = count || (b.value && !task.value && !cardless.checked ? tiers[catalog.providers[b.value].tier || 'free'] : '0');
     b.setAttribute('aria-pressed',provider === b.value);
   }
   const results = byTier.filter(m => (!provider || m.provider === provider) &&
@@ -101,6 +115,11 @@ function render(more = false) {
     }
     results.sort((a,b) => rank.get(a) - rank.get(b));
   }
+  if (task.value) results.sort((a,b) => Number(!!b[task.value])-Number(!!a[task.value]) || (b.context || 0)-(a.context || 0));
+  $('#status').textContent = task.value ? useCases[task.value][1] + ' Ordered by specialization and context, not benchmark scores.' : 'Choose a provider for setup and limits. Compare up to three routes, or generate a client config.';
+  if (cardless.checked) $('#status').append(' Unknown card policies are excluded. Kilo supports anonymous free access directly; 9Router may still require a token.');
+  const stale = Object.keys(catalog.feeds).filter(id => catalog.feeds[id].stale);
+  if (stale.length) $('#status').append(node('strong', ' Refresh failed: ' + stale.map(id => catalog.providers[id].name).join(', ')));
   $('#count').textContent = results.length;
   $('#providerInfo').replaceChildren(...(provider ? [providerCard(provider, catalog.providers[provider])] : []));
   $('#none').hidden = !!results.length;
@@ -115,23 +134,50 @@ function render(more = false) {
     if (info.custom) tags.push('Custom prefix');
     if (m.context) tags.push(`${m.context.toLocaleString('en-US')} context`);
     if (m.tools) tags.push('Tool calling');
+    if (m.reasoning) tags.push('Reasoning');
     if (m.vision) tags.push('Image input');
     if (catalog.feeds[m.provider]?.stale) tags.push('Cached · check availability');
     label.append(tags.join(' · '));
-    text.append(node('code',m.route),label);
+    const extras = node('div','','extras');
+    const check = node('button','Compare','selectRoute'), config = node('button','Configure','configure');
+    check.value = m.route;
+    check.setAttribute('aria-label',`Compare ${m.route}`);
+    check.onclick = () => { if (chosen.has(m.route)) chosen.delete(m.route); else if (chosen.size < 3) chosen.add(m.route); updateTray(); };
+    config.onclick = () => configure(m);
+    extras.append(check,config);
+    if (info.quota && (info.quota.requests || m.rates)) {
+      const estimate = node('a','Estimate quota ↗'); estimate.href = 'insights.html?route=' + encodeURIComponent(m.route) + '#calculator'; extras.append(estimate);
+    }
+    text.append(node('code',m.route),label,extras);
     actions.append(keyLink(m.provider, info),copy('Copy ID',m.id),copy('Copy route',m.route));
     row.append(text,actions);
     return row;
   }));
+  updateTray();
 }
-query.oninput = feature.onchange = () => render();
+function updateTray() {
+  $('#compareTray').hidden = !chosen.size;
+  $('#compareCount').textContent = `${chosen.size} of 3 selected`;
+  $('#compareNow').disabled = chosen.size < 2;
+  for (const button of document.querySelectorAll('.selectRoute')) {
+    const selected = chosen.has(button.value);
+    button.textContent = selected ? '✓ Selected' : '+ Compare';
+    button.setAttribute('aria-pressed',selected);
+    button.disabled = !selected && chosen.size >= 3;
+  }
+}
+$('#clearCompare').onclick = () => { chosen.clear(); updateTray(); };
+$('#compareNow').onclick = () => compareModels([...chosen].map(id => catalog.models.find(m => m.route === id)));
+query.oninput = feature.onchange = task.onchange = cardless.onchange = () => render();
 $('#more').onclick = () => render(true);
-$('#reset').onclick = () => { tier = 'free'; choose(''); };
+$('#reset').onclick = () => { tier = 'free'; task.value = ''; cardless.checked = false; choose(''); };
 fetch('models.json').then(r => r.json()).then(data => {
   catalog = data;
   if (!Object.hasOwn(data.providers,provider)) provider = '';
   if (!Object.hasOwn(tiers,tier)) tier = provider ? 'all' : 'free';
   query.value = params.get('q') || '';
+  if (Object.hasOwn(useCases,params.get('task'))) task.value = params.get('task');
+  cardless.checked = params.get('card') === 'no';
   if (['long','tools','vision'].includes(params.get('feature'))) feature.value = params.get('feature');
   $('#total').textContent = `${data.models.length} routes · ${Object.keys(data.providers).length} providers`;
   for (const [id,label] of Object.entries(tiers)) {
@@ -146,9 +192,6 @@ fetch('models.json').then(r => r.json()).then(data => {
     b.append(node('small')); b.onclick = () => choose(id);
     $('#providers').append(b);
   }
-  $('#status').textContent = `Choose a provider for setup and limits. Routes include the 9Router prefix. Capabilities are shown only when documented.`;
-  const stale = Object.keys(data.feeds).filter(id => data.feeds[id].stale);
-  if (stale.length) $('#status').append(node('strong', ' Refresh failed: ' + stale.map(id => data.providers[id].name).join(', ')));
   render();
   if (['#accounts','#setup','#catalog'].includes(location.hash)) $(location.hash).scrollIntoView();
 }).catch(() => $('#status').textContent = 'Could not load the model list. Reload or use the JSON link.');

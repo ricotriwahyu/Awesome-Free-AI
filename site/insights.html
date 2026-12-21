@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" style="--accent:#b59aff;--rgb:181,154,255">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LLM health, quotas &amp; alerts · Awesome Free AI</title>
+  <meta name="description" content="Compare hourly LLM endpoint measurements, estimate free API quotas and subscribe to new free model alerts.">
+  <link rel="icon" href="orbit.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="models.css"><link rel="stylesheet" href="insights.css">
+  <link rel="alternate" type="application/rss+xml" title="New free routes" href="alerts.xml">
+  <script defer src="insights.js"></script>
+</head>
+<body>
+  <header><nav class="wrap">
+    <a class="brand" href="./"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M10 3Q10 12 1 13Q10 14 10 23Q11 14 20 13Q11 12 10 3zM19 2v6m-3-3h6"/></svg>Awesome Free AI</a>
+    <a class="nav" href="./">Explore</a><a class="nav" href="models.html">Free LLM APIs</a>
+    <div class="space"></div><a class="nav active" id="saved" href="insights.html">Insights</a>
+    <a class="git" href="https://github.com/ricotriwahyu/Awesome-Free-AI" aria-label="GitHub repository"><img src="assets/github.svg" alt="" width="18" style="filter:invert(1)"><b>Star on GitHub</b></a>
+  </nav></header>
+  <main class="wrap">
+    <section class="intro"><div class="eyebrow"><i></i>Hourly endpoint checks <em>/</em> 7-day history</div>
+      <h1>API <span>insights.</span></h1>
+      <p>See which providers respond, estimate how far a free plan goes, and follow changes to the catalog.</p>
+      <div class="links"><a href="#health">Leaderboard ↓</a><a href="#calculator">Quota calculator ↓</a><a href="#changes">New routes ↓</a><a href="#graveyard">Graveyard ↓</a><a href="#alerts">Alerts ↓</a></div>
+    </section>
+    <div id="notice" role="status">Loading data…</div>
+    <section id="health">
+      <div class="bar"><h2>Free API leaderboard</h2><select aria-label="Sort leaderboard" id="rank"><option value="availability">Endpoint reachability</option><option value="latency">Median response time</option><option value="routes">Free route count</option><option value="quota">Estimated daily requests</option></select></div>
+      <p class="muted" id="sampleTime"></p>
+      <div id="metrics"></div>
+      <div class="tableWrap"><table><thead><tr><th>Provider</th><th>Last check</th><th>Recent checks</th><th>Reachable</th><th>Median</th><th>Free routes</th><th>Est. / day</th></tr></thead><tbody id="leaders"></tbody></table></div>
+      <p class="muted">The free-tier ranking uses public HTTP checks, then median latency as a tiebreaker. A model-list response or expected authentication challenge counts as reachable. These probes measure endpoint response time, not generation speed. Cloudflare requires an account ID. Ollama runs locally. Neither is probed.</p>
+      <details open><summary>Endpoint monitor · all plans</summary><div id="checks"></div></details>
+      <details><summary>Recent failed or throttled checks</summary><div id="failures"></div></details>
+    </section>
+    <section id="calculator"><h2>Free quota calculator</h2>
+      <p class="muted">Estimate text requests using the full allowance. The leaderboard uses these same token inputs and the best eligible free route per provider. Unknown limits stay unranked.</p>
+      <div class="calcForm">
+        <label>Route<select id="calcRoute"></select></label>
+        <label>Input tokens<input id="inputTokens" type="number" min="1" max="10000000" value="1000" required></label>
+        <label>Output tokens<input id="outputTokens" type="number" min="1" max="10000000" value="500" required></label>
+      </div>
+      <div id="estimate" aria-live="polite"></div>
+      <p class="muted">Only routes with documented request limits or usable unit prices appear here. Results exclude retries, hidden reasoning, media, prior usage and price tiers. Shared quotas cannot be added across models.</p>
+    </section>
+    <section id="changes"><div class="bar"><h2>New free routes <small id="newCount"></small></h2><a href="alerts.xml">Subscribe via RSS ↗</a></div>
+      <p class="muted">Dates show when a route first appeared or became free in this directory, not when the underlying model launched.</p>
+      <div id="newList"></div><button id="showAll" hidden>Show all additions</button>
+    </section>
+    <section id="graveyard"><h2>Free tier graveyard</h2>
+      <p class="muted">Retirements, restrictions, changes to allowances and removals from the directory. A missing listing alone does not confirm a shutdown.</p>
+      <div id="removedList"></div>
+      <div class="records">
+        <article><h3>GitHub Models</h3><p>Retired July 30, 2026. The model catalog and inference API shut down.</p><a href="https://docs.github.com/en/github-models">Retirement notice ↗</a></article>
+        <article><h3>Mistral Studio</h3><p>Free mode covers Vibe and Studio. It excludes API usage.</p><a href="https://docs.mistral.ai/deployment/ai-studio/tier/">Access terms ↗</a></article>
+        <article><h3>Together AI</h3><p>New organizations need a $15 credit purchase before they can run inference.</p><a href="https://docs.together.ai/docs/administration/billing">Billing rules ↗</a></article>
+        <article><h3>OpenCode Zen</h3><p>Free chat models require OpenCode. Other clients cannot use them as free API routes.</p><a href="https://opencode.ai/docs/zen/">Client restrictions ↗</a></article>
+      </div>
+    </section>
+    <section id="alerts"><h2>Get model alerts</h2><p>Add the <a href="alerts.xml">RSS feed</a> to your reader for newly listed free routes. The feed tracks catalog changes, not individual requests.</p>
+      <p>For Discord or Telegram, <a href="https://github.com/ricotriwahyu/Awesome-Free-AI/fork">fork the repository</a>, enable Actions and Pages (GitHub Actions source), then add the following under <strong>Settings / Secrets and variables / Actions</strong>. Configure either channel or both.</p>
+      <ul><li>Discord: <code>DISCORD_WEBHOOK_URL</code> for your channel.</li><li>Telegram: <code>TELEGRAM_BOT_TOKEN</code> and <code>TELEGRAM_CHAT_ID</code> for a chat that allows your bot to post.</li></ul>
+      <p>The daily refresh sends one digest when new free routes appear. No message is sent for an unchanged catalog.</p>
+    </section>
+    <footer><a href="models.html">← Browse models</a><a href="health.json">Health JSON</a><a href="changes.json">Change history JSON</a></footer>
+  </main>
+</body></html>

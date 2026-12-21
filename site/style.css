@@ -1,4 +1,5 @@
 @font-face{font-family:Inter;src:url(assets/inter.woff2);font-weight:100 900;font-display:swap}
+.insight-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 19px;font-size:12px;color:var(--accent);margin-top:19px}
 header .models-nav{color:var(--accent);font-weight:600}
 @media(max-width:1020px){header nav .submit{display:none}}
 @media(max-width:660px){header nav.wrap{height:auto;display:grid;grid-template-columns:auto 1fr auto auto;gap:0 20px;padding:12px 0 0}header nav .brand{grid-column:1/4;grid-row:1}header nav .git{grid-column:4;grid-row:1;justify-self:end}header nav .nav{height:44px;grid-row:2;width:max-content}header nav .space{display:none}header nav #saved{grid-column:3/5;justify-self:end}}

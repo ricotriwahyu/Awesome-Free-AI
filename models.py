@@ -3,6 +3,7 @@ import json
 import re
 from datetime import UTC, datetime
 from decimal import Decimal, InvalidOperation
+from math import isfinite
 from http.client import HTTPException
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -130,6 +131,36 @@ CF_TOOLS = {'llama-3.3-70b-instruct-fp8-fast', 'mistral-small-3.1-24b-instruct',
             'qwen3.8-27b', 'granite-4.0-h-micro', 'glm-4.7-flash', 'gemma-4-26b-a4b-it'}
 CF_VISION = {'llama-3.2-11b-vision-instruct', 'llama-4-scout-17b-16e-instruct', 'qwen3.8-27b', 'gemma-4-26b-a4b-it'}
 
+# Context tokens and neurons per million input/output tokens, respectively.
+# https://developers.cloudflare.com/workers-ai/platform/pricing/
+CF_COSTS = {
+    'llama-3.3-70b-instruct-fp8-fast': (24000, 26668, 204805),
+    'mistral-small-3.1-24b-instruct': (128000, 31876, 50488),
+    'llama-3.2-11b-vision-instruct': (128000, 4410, 61493),
+    'llama-4-scout-17b-16e-instruct': (131000, 24545, 77273),
+    'qwen2.5-coder-32b-instruct': (32768, 60000, 90909),
+    'qwen3.8-27b': (262144, 40909, 290909),
+    'gemma-sea-lion-v4-27b-it': (128000, 31876, 50488),
+    'granite-4.0-h-micro': (131000, 1542, 10158),
+    'glm-4.7-flash': (131072, 5500, 36400),
+    'gemma-4-26b-a4b-it': (256000, 9091, 27273),
+}
+CARD_SOURCES = {
+    'openrouter': 'https://openrouter.ai/pricing',
+    'gemini': 'https://ai.google.dev/gemini-api/docs/billing',
+    'kilo-gateway': PROVIDERS['kilo-gateway']['docs'],
+    'ollama-local': PROVIDERS['ollama-local']['docs'],
+}
+for slug, info in PROVIDERS.items():
+    info['card'] = 'No' if slug in CARD_SOURCES else 'Required' if slug == 'cerebras' else 'Unknown'
+    info['cardSource'] = CARD_SOURCES.get(slug, info['docs'])
+
+PROVIDERS['openrouter']['quota'] = dict(period='day', requests=50, rpm=20)
+PROVIDERS['groq']['quota'] = dict(period='day', requests=100, rpm=10, tokens=200000, tpm=8000)
+PROVIDERS['cohere-chat']['quota'] = dict(period='month', requests=1000, rpm=20)
+PROVIDERS['cloudflare-ai']['quota'] = dict(period='day', budget=10000, unit='neurons')
+PROVIDERS['vercel-ai-gateway']['quota'] = dict(period='month', budget=5, unit='USD')
+
 
 def route(provider, model):
     info = PROVIDERS[provider]
@@ -137,7 +168,15 @@ def route(provider, model):
             'tier': info.get('tier', 'free')}
     if provider == 'cloudflare-ai':
         name = model.rsplit('/', 1)[1]
-        item.update(tools=name in CF_TOOLS, vision=name in CF_VISION)
+        context, cost_in, cost_out = CF_COSTS[name]
+        item.update(tools=name in CF_TOOLS, vision=name in CF_VISION, context=context,
+                    rates=[cost_in, cost_out], reasoning=name in {'qwen3.8-27b','glm-4.7-flash','gemma-4-26b-a4b-it'})
+    if provider == 'cohere-chat':
+        item.update(translation='translate' in model, vision='vision' in model, reasoning='reasoning' in model)
+    if 'coder' in model:
+        item['coding'] = True
+    if provider == 'zai-free' and model == 'glm-4.5-flash':
+        item.update(coding=True, reasoning=True)
     return item
 
 
@@ -171,6 +210,7 @@ def free_routes(rows, today, provider='openrouter'):
         result[model] = {**route(provider, model),
                          'context': context if type(context) is int else None,
                          'tools': 'tools' in (row.get('supported_parameters') or []),
+                         'reasoning': 'reasoning' in (row.get('supported_parameters') or []),
                          'vision': 'image' in (arch.get('input_modalities') or [])}
     return sorted(result.values(), key=lambda x: (x['id'] not in ('openrouter/free', 'kilo-auto/free'), x['id']))
 
@@ -195,7 +235,14 @@ def vercel_routes(page):
             item['tier'] = 'free'
         tags = row.get('tags') if isinstance(row.get('tags'), list) else []
         context = row.get('contextSize')
-        item.update(tools='tool-use' in tags, vision='vision' in tags,
+        if item['tier'] == 'monthly':
+            try:
+                rates = [float(row[k]) for k in ('inputCost','outputCost')]
+                if all(isfinite(v) and v >= 0 for v in rates) and sum(rates):
+                    item['rates'] = rates
+            except (ValueError, TypeError, KeyError):
+                pass
+        item.update(tools='tool-use' in tags, vision='vision' in tags, reasoning='reasoning' in tags,
                     context=context if type(context) is int else None)
         result[model] = item
     return sorted(result.values(), key=lambda x: (x['tier'] != 'free', x['id']))
@@ -236,6 +283,8 @@ def update(online):
     data = {'providers': PROVIDERS, 'models': models, 'feeds': feeds,
             'openRouterChecked': feeds['openrouter']['checked'], 'stale': any(x['stale'] for x in feeds.values()),
             'reviewed': '2026-12-21', 'registry': REGISTRY}
+    from changes import record
+    record(previous, data)
     OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print('Published',len(models),'routes across',len(PROVIDERS),'providers')
     return data

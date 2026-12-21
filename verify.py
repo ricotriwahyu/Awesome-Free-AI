@@ -63,7 +63,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory='site
     assert 'Custom Chat' in page.locator('#providerInfo').inner_text()
     page.locator('#providers button[value=ollama-local]').click()
     assert page.locator('#tiers button[value=local]').get_attribute('aria-pressed') == 'true'
-    assert page.locator('.route a').first.text_content() == 'Install ↗'
+    assert page.locator('.route .actions a').first.text_content() == 'Install ↗'
     page.locator('#tiers button[value=free]').click()
     page.context.grant_permissions(['clipboard-read', 'clipboard-write'])
     page.locator('#providers button[value=groq]').click()
@@ -74,11 +74,53 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory='site
         assert page.evaluate('navigator.clipboard.readText()') == expected
     page.reload(wait_until='networkidle')
     assert page.locator('.route code').first.inner_text() == 'groq/openai/gpt-oss-120b'
+    page.locator('.configure').first.click()
+    assert 'Client model: groq/openai/gpt-oss-120b' in page.locator('pre').inner_text()
+    client = page.get_by_label('Client',exact=True)
+    client.select_option('OpenCode')
+    config = json.loads(page.locator('pre').inner_text())
+    assert config['providers']['aihub']['models']['selected']['modelID'] == 'groq/openai/gpt-oss-120b'
+    page.get_by_label('Connection',exact=True).select_option('direct')
+    client.select_option('Continue')
+    assert 'secrets.GROQ_API_KEY' in page.locator('pre').inner_text()
+    for name in ['Cline', 'Roo Code']:
+        client.select_option(name)
+        assert 'Model ID: openai/gpt-oss-120b' in page.locator('pre').inner_text()
+    page.keyboard.press('Escape')
+    page.locator('.selectRoute').first.click()
     page.locator('#providers button[value=openrouter]').click()
     assert page.locator('.route').count() == sum(m['provider'] == 'openrouter' for m in models)
+    page.locator('.selectRoute').first.click()
+    page.locator('#compareNow').click()
+    assert page.locator('#workContent tr').first.locator('td').count() == 2
+    page.keyboard.press('Escape')
+    page.locator('#clearCompare').click()
+    page.locator('#tiers button[value=free]').click()
+    page.locator('#cardless').check()
+    page.locator('#task').select_option('vision')
+    assert int(page.locator('#count').text_content()) == sum(m['tier']=='free' and m['provider'] in ('openrouter','gemini','kilo-gateway') and bool(m.get('vision')) for m in models)
+    page.locator('#task').select_option('')
+    page.locator('#cardless').uncheck()
     page.locator('#providers button[value=cloudflare-ai]').click()
     page.locator('#feature').select_option('vision')
     assert page.locator('.route').count() == sum(m['provider'] == 'cloudflare-ai' and bool(m.get('vision')) for m in models)
+    for width in (320, 390, 768, 1280):
+        page.set_viewport_size({'width': width, 'height': 844})
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+    page.locator('#latest').click()
+    page.wait_for_selector('#leaders tr')
+    assert page.locator('#checks a').count() == 12
+    page.locator('#rank').select_option('quota')
+    page.locator('#calcRoute').select_option('groq/openai/gpt-oss-120b')
+    assert '100 requests / day' in page.locator('#estimate').inner_text()
+    page.locator('#inputTokens').fill('4500')
+    assert '40 requests / day' in page.locator('#estimate').inner_text()
+    page.locator('#inputTokens').fill('9000')
+    assert '0 requests' in page.locator('#estimate').inner_text()
+    page.locator('#inputTokens').fill('1000')
+    page.locator('#calcRoute').select_option('cloudflare-ai/@cf/qwen/qwen2.5-coder-32b-instruct')
+    assert '94 requests / day' in page.locator('#estimate').inner_text()
+    assert page.locator('#newList .event').count() > 0
     for width in (320, 390, 768, 1280):
         page.set_viewport_size({'width': width, 'height': 844})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width

@@ -6,7 +6,14 @@
       "base": "https://openrouter.ai/api/v1",
       "docs": "https://openrouter.ai/docs/api/reference/limits",
       "limit": "50 free-model requests/day on a base account. Shared quota across free models.",
-      "note": "Free variants only. The openrouter/free route chooses a model automatically. Optional features may cost extra."
+      "note": "Free variants only. The openrouter/free route chooses a model automatically. Optional features may cost extra.",
+      "card": "No",
+      "cardSource": "https://openrouter.ai/pricing",
+      "quota": {
+        "period": "day",
+        "requests": 50,
+        "rpm": 20
+      }
     },
     "groq": {
       "name": "Groq",
@@ -14,7 +21,16 @@
       "base": "https://api.groq.com/openai/v1",
       "docs": "https://console.groq.com/docs/rate-limits",
       "limit": "Free plan: 10 requests/minute and 100/day per listed model. Token limits also apply.",
-      "note": "Choose Groq in Providers. If an ID is missing, check your account’s available models before adding a custom model."
+      "note": "Choose Groq in Providers. If an ID is missing, check your account’s available models before adding a custom model.",
+      "card": "Unknown",
+      "cardSource": "https://console.groq.com/docs/rate-limits",
+      "quota": {
+        "period": "day",
+        "requests": 100,
+        "rpm": 10,
+        "tokens": 200000,
+        "tpm": 8000
+      }
     },
     "gemini": {
       "name": "Gemini",
@@ -22,7 +38,9 @@
       "base": "https://generativelanguage.googleapis.com/v1beta/openai/",
       "docs": "https://ai.google.dev/gemini-api/docs/pricing",
       "limit": "Free API tier on eligible projects. Limits vary by model, project and region.",
-      "note": "Choose Gemini, not Gemini CLI. The base URL below is for the OpenAI-compatible interface. Native 9Router connections handle the endpoint."
+      "note": "Choose Gemini, not Gemini CLI. The base URL below is for the OpenAI-compatible interface. Native 9Router connections handle the endpoint.",
+      "card": "No",
+      "cardSource": "https://ai.google.dev/gemini-api/docs/billing"
     },
     "cloudflare-ai": {
       "name": "Cloudflare Workers AI",
@@ -30,7 +48,14 @@
       "base": "https://api.cloudflare.com/client/v4/accounts/{accountId}/ai/v1",
       "docs": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
       "limit": "10,000 neurons/day shared by the Workers AI account. Cost per token varies by model.",
-      "note": "Use a Workers AI token and your Cloudflare account ID. Replace {accountId} when using the base URL directly."
+      "note": "Use a Workers AI token and your Cloudflare account ID. Replace {accountId} when using the base URL directly.",
+      "card": "Unknown",
+      "cardSource": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "quota": {
+        "period": "day",
+        "budget": 10000,
+        "unit": "neurons"
+      }
     },
     "kilo-gateway": {
       "name": "Kilo Gateway",
@@ -39,7 +64,9 @@
       "base": "https://ai-gateway.kilo.ai/api/v1",
       "docs": "https://kilo.ai/docs/gateway/authentication",
       "limit": "Free routes only. Capacity varies. Some providers may use prompts for training.",
-      "note": "Open Personal access tokens in your Kilo profile and create a token with inference access. Choose Kilo Gateway in 9Router. The native connector uses its own endpoint."
+      "note": "Open Personal access tokens in your Kilo profile and create a token with inference access. Choose Kilo Gateway in 9Router. The native connector uses its own endpoint.",
+      "card": "No",
+      "cardSource": "https://kilo.ai/docs/gateway/authentication"
     },
     "nvidia": {
       "name": "NVIDIA NIM",
@@ -47,7 +74,9 @@
       "base": "https://integrate.api.nvidia.com/v1",
       "docs": "https://build.nvidia.com/explore/discover",
       "limit": "Free serverless endpoints for development. Capacity and availability vary by model.",
-      "note": "Select a model with Free Endpoint Available in the NVIDIA catalog. Partner endpoints and production deployments have different terms."
+      "note": "Select a model with Free Endpoint Available in the NVIDIA catalog. Partner endpoints and production deployments have different terms.",
+      "card": "Unknown",
+      "cardSource": "https://build.nvidia.com/explore/discover"
     },
     "zai-free": {
       "name": "Z.AI Flash",
@@ -56,7 +85,9 @@
       "base": "https://api.z.ai/api/paas/v4",
       "docs": "https://docs.z.ai/guides/overview/pricing",
       "limit": "Zero-price Flash models only. FlashX and newer Flash variants can be paid.",
-      "note": "Use a standard Z.AI platform key with a custom OpenAI-compatible Chat provider, not the GLM Coding subscription connector."
+      "note": "Use a standard Z.AI platform key with a custom OpenAI-compatible Chat provider, not the GLM Coding subscription connector.",
+      "card": "Unknown",
+      "cardSource": "https://docs.z.ai/guides/overview/pricing"
     },
     "vercel-ai-gateway": {
       "name": "Vercel AI Gateway",
@@ -66,7 +97,14 @@
       "base": "https://ai-gateway.vercel.sh/v1",
       "docs": "https://vercel.com/docs/ai-gateway/pricing",
       "limit": "$5/month shared across eligible models. Metered routes consume this balance.",
-      "note": "Use the AI Gateway key for your team. Only chat entries explicitly marked eligible for the free tier are shown. Some free routes have contributor terms."
+      "note": "Use the AI Gateway key for your team. Only chat entries explicitly marked eligible for the free tier are shown. Some free routes have contributor terms.",
+      "card": "Unknown",
+      "cardSource": "https://vercel.com/docs/ai-gateway/pricing",
+      "quota": {
+        "period": "month",
+        "budget": 5,
+        "unit": "USD"
+      }
     },
     "cohere-chat": {
       "name": "Cohere",
@@ -76,7 +114,14 @@
       "base": "https://api.cohere.ai/compatibility/v1",
       "docs": "https://docs.cohere.com/docs/rate-limits",
       "limit": "Trial keys: 1,000 calls/month across endpoints. Chat limited to 20 requests/minute.",
-      "note": "Use an evaluation-only trial key. Set up the documented OpenAI compatibility URL as a custom Chat connection; this differs from the built-in Cohere URL."
+      "note": "Use an evaluation-only trial key. Set up the documented OpenAI compatibility URL as a custom Chat connection; this differs from the built-in Cohere URL.",
+      "card": "Unknown",
+      "cardSource": "https://docs.cohere.com/docs/rate-limits",
+      "quota": {
+        "period": "month",
+        "requests": 1000,
+        "rpm": 20
+      }
     },
     "cerebras": {
       "name": "Cerebras",
@@ -85,7 +130,9 @@
       "base": "https://api.cerebras.ai/v1",
       "docs": "https://inference-docs.cerebras.ai/support/rate-limits",
       "limit": "$5 one-time trial for eligible new accounts. Verified payment method required. Expires after 30 days.",
-      "note": "This is not a monthly free plan. Check your trial balance and available shared inference models before sending requests."
+      "note": "This is not a monthly free plan. Check your trial balance and available shared inference models before sending requests.",
+      "card": "Required",
+      "cardSource": "https://inference-docs.cerebras.ai/support/rate-limits"
     },
     "siliconflow": {
       "name": "SiliconFlow",
@@ -94,7 +141,9 @@
       "base": "https://api.siliconflow.com/v1",
       "docs": "https://www.siliconflow.com/pricing",
       "limit": "$1 introductory credit. Model usage is metered and the allowance does not renew.",
-      "note": "Use the international platform. The listed DeepSeek example is from the provider quickstart; confirm remaining credit in the console."
+      "note": "Use the international platform. The listed DeepSeek example is from the provider quickstart; confirm remaining credit in the console.",
+      "card": "Unknown",
+      "cardSource": "https://www.siliconflow.com/pricing"
     },
     "ollama-local": {
       "name": "Ollama Local",
@@ -103,7 +152,9 @@
       "base": "http://localhost:11434/v1",
       "docs": "https://docs.ollama.com/api/openai-compatibility",
       "limit": "No cloud API key or provider quota. Uses your own RAM, storage and compute.",
-      "note": "Install Ollama and pull the exact model tag on the machine running 9Router. The native connector uses the local Ollama API. Model licenses vary."
+      "note": "Install Ollama and pull the exact model tag on the machine running 9Router. The native connector uses the local Ollama API. Model licenses vary.",
+      "card": "No",
+      "cardSource": "https://docs.ollama.com/api/openai-compatibility"
     }
   },
   "models": [
@@ -114,6 +165,7 @@
       "tier": "free",
       "context": 200000,
       "tools": true,
+      "reasoning": true,
       "vision": true
     },
     {
@@ -123,6 +175,7 @@
       "tier": "free",
       "context": 262144,
       "tools": true,
+      "reasoning": true,
       "vision": true
     },
     {
@@ -132,6 +185,7 @@
       "tier": "free",
       "context": 262144,
       "tools": true,
+      "reasoning": true,
       "vision": true
     },
     {
@@ -141,6 +195,7 @@
       "tier": "free",
       "context": 262144,
       "tools": true,
+      "reasoning": true,
       "vision": false
     },
     {
@@ -150,6 +205,7 @@
       "tier": "free",
       "context": 256000,
       "tools": true,
+      "reasoning": true,
       "vision": true
     },
     {
@@ -159,6 +215,7 @@
       "tier": "free",
       "context": 1000000,
       "tools": true,
+      "reasoning": true,
       "vision": false
     },
     {
@@ -168,6 +225,7 @@
       "tier": "free",
       "context": 1000000,
       "tools": true,
+      "reasoning": true,
       "vision": false
     },
     {
@@ -177,6 +235,7 @@
       "tier": "free",
       "context": 1000000,
       "tools": true,
+      "reasoning": true,
       "vision": true
     },
     {
@@ -186,6 +245,7 @@
       "tier": "free",
       "context": 1048576,
       "tools": true,
+      "reasoning": true,
       "vision": false
     },
     {
@@ -195,6 +255,7 @@
       "tier": "free",
       "context": 262144,
       "tools": true,
+      "reasoning": true,
       "vision": false
     },
     {
@@ -204,6 +265,7 @@
       "tier": "free",
       "context": 100000,
       "tools": true,
+      "reasoning": false,
       "vision": false
     },
     {
@@ -213,6 +275,7 @@
       "tier": "free",
       "context": 1000000,
       "tools": true,
+      "reasoning": false,
       "vision": false
     },
     {
@@ -222,6 +285,7 @@
       "tier": "free",
       "context": 1048576,
       "tools": true,
+      "reasoning": true,
       "vision": false
     },
     {
@@ -231,6 +295,7 @@
       "tier": "free",
       "context": 262144,
       "tools": true,
+      "reasoning": true,
       "vision": false
     },
     {
@@ -240,6 +305,7 @@
       "tier": "free",
       "context": 1048576,
       "tools": true,
+      "reasoning": true,
       "vision": false
     },
     {
@@ -249,6 +315,7 @@
       "tier": "free",
       "context": 256000,
       "tools": true,
+      "reasoning": true,
       "vision": false
     },
     {
@@ -258,6 +325,7 @@
       "tier": "free",
       "context": 200000,
       "tools": true,
+      "reasoning": true,
       "vision": true
     },
     {
@@ -267,6 +335,7 @@
       "tier": "free",
       "context": 262144,
       "tools": true,
+      "reasoning": true,
       "vision": false
     },
     {
@@ -276,6 +345,7 @@
       "tier": "free",
       "context": 256000,
       "tools": true,
+      "reasoning": true,
       "vision": true
     },
     {
@@ -285,6 +355,7 @@
       "tier": "free",
       "context": 1000000,
       "tools": true,
+      "reasoning": true,
       "vision": false
     },
     {
@@ -294,6 +365,7 @@
       "tier": "free",
       "context": 1000000,
       "tools": true,
+      "reasoning": true,
       "vision": false
     },
     {
@@ -303,6 +375,7 @@
       "tier": "free",
       "context": 1000000,
       "tools": true,
+      "reasoning": true,
       "vision": true
     },
     {
@@ -312,6 +385,7 @@
       "tier": "free",
       "context": 1048576,
       "tools": true,
+      "reasoning": true,
       "vision": false
     },
     {
@@ -321,6 +395,7 @@
       "tier": "free",
       "context": 262144,
       "tools": true,
+      "reasoning": true,
       "vision": false
     },
     {
@@ -330,6 +405,7 @@
       "tier": "free",
       "context": 1048576,
       "tools": true,
+      "reasoning": true,
       "vision": false
     },
     {
@@ -339,6 +415,7 @@
       "tier": "free",
       "context": 100000,
       "tools": true,
+      "reasoning": false,
       "vision": false
     },
     {
@@ -348,6 +425,7 @@
       "tier": "free",
       "context": 1000000,
       "tools": true,
+      "reasoning": false,
       "vision": false
     },
     {
@@ -357,6 +435,7 @@
       "tier": "free",
       "context": 256000,
       "tools": true,
+      "reasoning": true,
       "vision": false
     },
     {
@@ -366,6 +445,7 @@
       "tier": "free",
       "context": 524288,
       "tools": true,
+      "reasoning": true,
       "vision": false
     },
     {
@@ -375,6 +455,7 @@
       "tier": "free",
       "context": 262144,
       "tools": true,
+      "reasoning": true,
       "vision": false
     },
     {
@@ -384,6 +465,7 @@
       "tier": "free",
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 1000000
     },
     {
@@ -393,6 +475,7 @@
       "tier": "free",
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 262144
     },
     {
@@ -402,6 +485,7 @@
       "tier": "free",
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 1048576
     },
     {
@@ -411,6 +495,7 @@
       "tier": "free",
       "tools": true,
       "vision": false,
+      "reasoning": false,
       "context": 1000000
     },
     {
@@ -418,8 +503,13 @@
       "id": "alibaba/qwen-3-14b",
       "route": "vercel/alibaba/qwen-3-14b",
       "tier": "monthly",
+      "rates": [
+        0.12,
+        0.24
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 40960
     },
     {
@@ -427,8 +517,13 @@
       "id": "alibaba/qwen-3-30b",
       "route": "vercel/alibaba/qwen-3-30b",
       "tier": "monthly",
+      "rates": [
+        0.12,
+        0.5
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 40960
     },
     {
@@ -436,8 +531,13 @@
       "id": "alibaba/qwen-3-32b",
       "route": "vercel/alibaba/qwen-3-32b",
       "tier": "monthly",
+      "rates": [
+        0.08,
+        0.28
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 128000
     },
     {
@@ -445,8 +545,14 @@
       "id": "alibaba/qwen3-coder-30b-a3b",
       "route": "vercel/alibaba/qwen3-coder-30b-a3b",
       "tier": "monthly",
+      "coding": true,
+      "rates": [
+        0.15,
+        0.6
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": false,
       "context": 262144
     },
     {
@@ -454,8 +560,14 @@
       "id": "alibaba/qwen3-coder-next",
       "route": "vercel/alibaba/qwen3-coder-next",
       "tier": "monthly",
+      "coding": true,
+      "rates": [
+        0.5,
+        1.2
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": false,
       "context": 256000
     },
     {
@@ -463,8 +575,13 @@
       "id": "alibaba/qwen3-next-80b-a3b-instruct",
       "route": "vercel/alibaba/qwen3-next-80b-a3b-instruct",
       "tier": "monthly",
+      "rates": [
+        0.09,
+        1.1
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": false,
       "context": 262144
     },
     {
@@ -472,8 +589,13 @@
       "id": "alibaba/qwen3-vl-235b-a22b-instruct",
       "route": "vercel/alibaba/qwen3-vl-235b-a22b-instruct",
       "tier": "monthly",
+      "rates": [
+        0.2,
+        0.88
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": false,
       "context": 262144
     },
     {
@@ -481,8 +603,13 @@
       "id": "alibaba/qwen3-vl-instruct",
       "route": "vercel/alibaba/qwen3-vl-instruct",
       "tier": "monthly",
+      "rates": [
+        0.2,
+        0.88
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": false,
       "context": 262144
     },
     {
@@ -490,8 +617,13 @@
       "id": "alibaba/qwen3.5-flash",
       "route": "vercel/alibaba/qwen3.5-flash",
       "tier": "monthly",
+      "rates": [
+        0.1,
+        0.4
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 1000000
     },
     {
@@ -499,8 +631,13 @@
       "id": "alibaba/qwen3.5-plus",
       "route": "vercel/alibaba/qwen3.5-plus",
       "tier": "monthly",
+      "rates": [
+        0.4,
+        2.4
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 1000000
     },
     {
@@ -508,8 +645,13 @@
       "id": "alibaba/qwen3.6-27b",
       "route": "vercel/alibaba/qwen3.6-27b",
       "tier": "monthly",
+      "rates": [
+        0.6,
+        3.6
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 256000
     },
     {
@@ -517,8 +659,13 @@
       "id": "alibaba/qwen3.6-35b-a3b",
       "route": "vercel/alibaba/qwen3.6-35b-a3b",
       "tier": "monthly",
+      "rates": [
+        0.1,
+        0.9
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 262144
     },
     {
@@ -526,8 +673,13 @@
       "id": "alibaba/qwen3.6-plus",
       "route": "vercel/alibaba/qwen3.6-plus",
       "tier": "monthly",
+      "rates": [
+        0.5,
+        3.0
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 1000000
     },
     {
@@ -535,8 +687,13 @@
       "id": "alibaba/qwen3.7-flash",
       "route": "vercel/alibaba/qwen3.7-flash",
       "tier": "monthly",
+      "rates": [
+        0.03,
+        0.13
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 991000
     },
     {
@@ -544,8 +701,13 @@
       "id": "alibaba/qwen3.8-omni-flash",
       "route": "vercel/alibaba/qwen3.8-omni-flash",
       "tier": "monthly",
+      "rates": [
+        0.15,
+        0.47
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 1000000
     },
     {
@@ -553,8 +715,13 @@
       "id": "alibaba/qwen4-35b-a3b",
       "route": "vercel/alibaba/qwen4-35b-a3b",
       "tier": "monthly",
+      "rates": [
+        0.06,
+        0.36
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 1048576
     },
     {
@@ -562,8 +729,13 @@
       "id": "amazon/ergo-1.0",
       "route": "vercel/amazon/ergo-1.0",
       "tier": "monthly",
+      "rates": [
+        0.765,
+        2.295
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 1048576
     },
     {
@@ -571,8 +743,13 @@
       "id": "amazon/nova-2-lite",
       "route": "vercel/amazon/nova-2-lite",
       "tier": "monthly",
+      "rates": [
+        0.33,
+        2.75
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 1000000
     },
     {
@@ -580,8 +757,13 @@
       "id": "amazon/nova-lite",
       "route": "vercel/amazon/nova-lite",
       "tier": "monthly",
+      "rates": [
+        0.06,
+        0.24
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": false,
       "context": 300000
     },
     {
@@ -589,8 +771,13 @@
       "id": "amazon/nova-micro",
       "route": "vercel/amazon/nova-micro",
       "tier": "monthly",
+      "rates": [
+        0.035,
+        0.14
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": false,
       "context": 128000
     },
     {
@@ -598,8 +785,13 @@
       "id": "amazon/nova-pro",
       "route": "vercel/amazon/nova-pro",
       "tier": "monthly",
+      "rates": [
+        0.8,
+        3.2
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": false,
       "context": 300000
     },
     {
@@ -607,8 +799,13 @@
       "id": "bytedance/seed-2.1-turbo",
       "route": "vercel/bytedance/seed-2.1-turbo",
       "tier": "monthly",
+      "rates": [
+        0.5,
+        2.5
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 262144
     },
     {
@@ -616,8 +813,13 @@
       "id": "callstack/apex",
       "route": "vercel/callstack/apex",
       "tier": "monthly",
+      "rates": [
+        0.5,
+        3.0
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 262144
     },
     {
@@ -625,8 +827,13 @@
       "id": "cohere/command-a",
       "route": "vercel/cohere/command-a",
       "tier": "monthly",
+      "rates": [
+        2.5,
+        10.0
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": false,
       "context": 256000
     },
     {
@@ -634,8 +841,13 @@
       "id": "deepseek/deepseek-r1",
       "route": "vercel/deepseek/deepseek-r1",
       "tier": "monthly",
+      "rates": [
+        1.35,
+        5.4
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 128000
     },
     {
@@ -643,8 +855,13 @@
       "id": "deepseek/deepseek-v3.1",
       "route": "vercel/deepseek/deepseek-v3.1",
       "tier": "monthly",
+      "rates": [
+        0.25,
+        0.95
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 163840
     },
     {
@@ -652,8 +869,13 @@
       "id": "deepseek/deepseek-v3.2-thinking",
       "route": "vercel/deepseek/deepseek-v3.2-thinking",
       "tier": "monthly",
+      "rates": [
+        0.26,
+        0.38
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 163842
     },
     {
@@ -661,8 +883,13 @@
       "id": "elorian/glimpse",
       "route": "vercel/elorian/glimpse",
       "tier": "monthly",
+      "rates": [
+        0.6,
+        3.0
+      ],
       "tools": false,
       "vision": true,
+      "reasoning": true,
       "context": 220000
     },
     {
@@ -670,8 +897,13 @@
       "id": "google/gemini-2.5-flash",
       "route": "vercel/google/gemini-2.5-flash",
       "tier": "monthly",
+      "rates": [
+        0.3,
+        2.5
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 1000000
     },
     {
@@ -679,8 +911,13 @@
       "id": "google/gemini-2.5-flash-lite",
       "route": "vercel/google/gemini-2.5-flash-lite",
       "tier": "monthly",
+      "rates": [
+        0.1,
+        0.4
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 1048576
     },
     {
@@ -688,8 +925,13 @@
       "id": "google/gemma-4-26b-a4b-it",
       "route": "vercel/google/gemma-4-26b-a4b-it",
       "tier": "monthly",
+      "rates": [
+        0.13,
+        0.4
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": false,
       "context": 262144
     },
     {
@@ -697,8 +939,13 @@
       "id": "inception/mercury-3",
       "route": "vercel/inception/mercury-3",
       "tier": "monthly",
+      "rates": [
+        0.1,
+        0.35
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 1000000
     },
     {
@@ -706,8 +953,13 @@
       "id": "inclusionai/ling-3.0-flash",
       "route": "vercel/inclusionai/ling-3.0-flash",
       "tier": "monthly",
+      "rates": [
+        0.021,
+        0.063
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 256000
     },
     {
@@ -715,8 +967,13 @@
       "id": "inclusionai/ling-3.0-flash-fin",
       "route": "vercel/inclusionai/ling-3.0-flash-fin",
       "tier": "monthly",
+      "rates": [
+        0.075,
+        0.22
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 256000
     },
     {
@@ -724,8 +981,13 @@
       "id": "inclusionai/ling-3.0-flash-sante",
       "route": "vercel/inclusionai/ling-3.0-flash-sante",
       "tier": "monthly",
+      "rates": [
+        0.075,
+        0.22
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 256000
     },
     {
@@ -733,8 +995,13 @@
       "id": "inclusionai/ling-3.0-flash-vl",
       "route": "vercel/inclusionai/ling-3.0-flash-vl",
       "tier": "monthly",
+      "rates": [
+        0.075,
+        0.22
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 256000
     },
     {
@@ -742,8 +1009,13 @@
       "id": "inclusionai/ling-3.1-flash",
       "route": "vercel/inclusionai/ling-3.1-flash",
       "tier": "monthly",
+      "rates": [
+        0.3,
+        0.9
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 262144
     },
     {
@@ -751,8 +1023,13 @@
       "id": "inclusionai/ling-3.1-flash-1019",
       "route": "vercel/inclusionai/ling-3.1-flash-1019",
       "tier": "monthly",
+      "rates": [
+        0.3,
+        0.9
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 1000000
     },
     {
@@ -760,8 +1037,13 @@
       "id": "inference-net/schematron-v2-small",
       "route": "vercel/inference-net/schematron-v2-small",
       "tier": "monthly",
+      "rates": [
+        0.05,
+        0.23
+      ],
       "tools": false,
       "vision": false,
+      "reasoning": false,
       "context": 128000
     },
     {
@@ -769,8 +1051,13 @@
       "id": "inference-net/schematron-v2-turbo",
       "route": "vercel/inference-net/schematron-v2-turbo",
       "tier": "monthly",
+      "rates": [
+        0.03,
+        0.15
+      ],
       "tools": false,
       "vision": false,
+      "reasoning": false,
       "context": 128000
     },
     {
@@ -778,8 +1065,13 @@
       "id": "interfaze/interfaze-beta",
       "route": "vercel/interfaze/interfaze-beta",
       "tier": "monthly",
+      "rates": [
+        1.5,
+        3.5
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 1000000
     },
     {
@@ -787,8 +1079,13 @@
       "id": "liquid/lfm2.5-24b-a2b",
       "route": "vercel/liquid/lfm2.5-24b-a2b",
       "tier": "monthly",
+      "rates": [
+        0.05,
+        0.7
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 128000
     },
     {
@@ -796,8 +1093,13 @@
       "id": "meituan/longcat-2.5",
       "route": "vercel/meituan/longcat-2.5",
       "tier": "monthly",
+      "rates": [
+        0.3,
+        1.2
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 1048576
     },
     {
@@ -805,8 +1107,13 @@
       "id": "meta/llama-3.1-70b",
       "route": "vercel/meta/llama-3.1-70b",
       "tier": "monthly",
+      "rates": [
+        0.72,
+        0.72
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": false,
       "context": 128000
     },
     {
@@ -814,8 +1121,13 @@
       "id": "meta/llama-3.1-8b",
       "route": "vercel/meta/llama-3.1-8b",
       "tier": "monthly",
+      "rates": [
+        0.22,
+        0.22
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": false,
       "context": 128000
     },
     {
@@ -823,8 +1135,13 @@
       "id": "meta/llama-3.3-70b",
       "route": "vercel/meta/llama-3.3-70b",
       "tier": "monthly",
+      "rates": [
+        0.72,
+        0.72
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": false,
       "context": 128000
     },
     {
@@ -832,8 +1149,13 @@
       "id": "meta/llama-4-maverick",
       "route": "vercel/meta/llama-4-maverick",
       "tier": "monthly",
+      "rates": [
+        0.24,
+        0.97
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": false,
       "context": 128000
     },
     {
@@ -841,8 +1163,13 @@
       "id": "meta/llama-4-scout",
       "route": "vercel/meta/llama-4-scout",
       "tier": "monthly",
+      "rates": [
+        0.17,
+        0.66
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": false,
       "context": 131072
     },
     {
@@ -850,8 +1177,13 @@
       "id": "meta/llama-guard-4-12b",
       "route": "vercel/meta/llama-guard-4-12b",
       "tier": "monthly",
+      "rates": [
+        0.18,
+        0.18
+      ],
       "tools": false,
       "vision": true,
+      "reasoning": false,
       "context": 163840
     },
     {
@@ -859,8 +1191,13 @@
       "id": "meta/muse-ember",
       "route": "vercel/meta/muse-ember",
       "tier": "monthly",
+      "rates": [
+        0.1,
+        0.5
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 1048576
     },
     {
@@ -868,8 +1205,13 @@
       "id": "meta/muse-glimmer-1.5",
       "route": "vercel/meta/muse-glimmer-1.5",
       "tier": "monthly",
+      "rates": [
+        0.3,
+        1.2
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 1048576
     },
     {
@@ -877,8 +1219,13 @@
       "id": "meta/muse-spark-open",
       "route": "vercel/meta/muse-spark-open",
       "tier": "monthly",
+      "rates": [
+        1.25,
+        4.25
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 1048576
     },
     {
@@ -886,8 +1233,13 @@
       "id": "minimax/minimax-m2.1",
       "route": "vercel/minimax/minimax-m2.1",
       "tier": "monthly",
+      "rates": [
+        0.3,
+        1.2
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 204800
     },
     {
@@ -895,8 +1247,13 @@
       "id": "minimax/minimax-m2.5",
       "route": "vercel/minimax/minimax-m2.5",
       "tier": "monthly",
+      "rates": [
+        0.3,
+        1.2
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 1000000
     },
     {
@@ -904,8 +1261,13 @@
       "id": "minimax/minimax-m3.1-flash",
       "route": "vercel/minimax/minimax-m3.1-flash",
       "tier": "monthly",
+      "rates": [
+        0.1,
+        0.5
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 1048576
     },
     {
@@ -913,8 +1275,13 @@
       "id": "mistral/codestral",
       "route": "vercel/mistral/codestral",
       "tier": "monthly",
+      "rates": [
+        0.3,
+        0.9
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": false,
       "context": 128000
     },
     {
@@ -922,8 +1289,13 @@
       "id": "mistral/ministral-14b",
       "route": "vercel/mistral/ministral-14b",
       "tier": "monthly",
+      "rates": [
+        0.2,
+        0.2
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": false,
       "context": 262144
     },
     {
@@ -931,8 +1303,13 @@
       "id": "mistral/ministral-3b",
       "route": "vercel/mistral/ministral-3b",
       "tier": "monthly",
+      "rates": [
+        0.1,
+        0.1
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": false,
       "context": 131072
     },
     {
@@ -940,8 +1317,13 @@
       "id": "mistral/ministral-8b",
       "route": "vercel/mistral/ministral-8b",
       "tier": "monthly",
+      "rates": [
+        0.15,
+        0.15
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": false,
       "context": 262144
     },
     {
@@ -949,8 +1331,13 @@
       "id": "mistral/mistral-5-nano",
       "route": "vercel/mistral/mistral-5-nano",
       "tier": "monthly",
+      "rates": [
+        0.105,
+        0.3
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 1048576
     },
     {
@@ -958,8 +1345,13 @@
       "id": "mistral/mistral-large-3",
       "route": "vercel/mistral/mistral-large-3",
       "tier": "monthly",
+      "rates": [
+        0.5,
+        1.5
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": false,
       "context": 262144
     },
     {
@@ -967,8 +1359,13 @@
       "id": "mistral/mistral-medium-3.5",
       "route": "vercel/mistral/mistral-medium-3.5",
       "tier": "monthly",
+      "rates": [
+        1.5,
+        7.5
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 262144
     },
     {
@@ -976,8 +1373,13 @@
       "id": "mistral/mistral-nemo",
       "route": "vercel/mistral/mistral-nemo",
       "tier": "monthly",
+      "rates": [
+        0.029,
+        0.03
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": false,
       "context": 131072
     },
     {
@@ -985,8 +1387,13 @@
       "id": "mistral/mistral-small",
       "route": "vercel/mistral/mistral-small",
       "tier": "monthly",
+      "rates": [
+        0.15,
+        0.6
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": false,
       "context": 262144
     },
     {
@@ -994,8 +1401,13 @@
       "id": "mixedbread/toast-1",
       "route": "vercel/mixedbread/toast-1",
       "tier": "monthly",
+      "rates": [
+        0.3,
+        0.72
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": false,
       "context": 131000
     },
     {
@@ -1003,8 +1415,13 @@
       "id": "moonshotai/kimi-k2.7-code",
       "route": "vercel/moonshotai/kimi-k2.7-code",
       "tier": "monthly",
+      "rates": [
+        0.95,
+        4.0
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 256000
     },
     {
@@ -1012,8 +1429,13 @@
       "id": "morph/morph-v3-fast",
       "route": "vercel/morph/morph-v3-fast",
       "tier": "monthly",
+      "rates": [
+        0.8,
+        1.2
+      ],
       "tools": false,
       "vision": false,
+      "reasoning": false,
       "context": 81920
     },
     {
@@ -1021,8 +1443,13 @@
       "id": "morph/morph-v3-large",
       "route": "vercel/morph/morph-v3-large",
       "tier": "monthly",
+      "rates": [
+        0.9,
+        1.9
+      ],
       "tools": false,
       "vision": false,
+      "reasoning": false,
       "context": 81920
     },
     {
@@ -1030,8 +1457,13 @@
       "id": "nvidia/nemotron-3-super-120b-a12b",
       "route": "vercel/nvidia/nemotron-3-super-120b-a12b",
       "tier": "monthly",
+      "rates": [
+        0.15,
+        0.65
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 256000
     },
     {
@@ -1039,8 +1471,13 @@
       "id": "nvidia/nemotron-3-ultra-550b-a55b",
       "route": "vercel/nvidia/nemotron-3-ultra-550b-a55b",
       "tier": "monthly",
+      "rates": [
+        0.5,
+        2.2
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 1000000
     },
     {
@@ -1048,8 +1485,13 @@
       "id": "nvidia/nemotron-3.5-super-vl",
       "route": "vercel/nvidia/nemotron-3.5-super-vl",
       "tier": "monthly",
+      "rates": [
+        0.15,
+        0.5
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 1048576
     },
     {
@@ -1057,8 +1499,13 @@
       "id": "nvidia/nemotron-nano-12b-v2-vl",
       "route": "vercel/nvidia/nemotron-nano-12b-v2-vl",
       "tier": "monthly",
+      "rates": [
+        0.2,
+        0.6
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 131072
     },
     {
@@ -1066,8 +1513,13 @@
       "id": "nvidia/nemotron-nano-9b-v2",
       "route": "vercel/nvidia/nemotron-nano-9b-v2",
       "tier": "monthly",
+      "rates": [
+        0.06,
+        0.23
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 131072
     },
     {
@@ -1075,8 +1527,13 @@
       "id": "openai/gpt-4.1",
       "route": "vercel/openai/gpt-4.1",
       "tier": "monthly",
+      "rates": [
+        2.0,
+        8.0
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": false,
       "context": 1047576
     },
     {
@@ -1084,8 +1541,13 @@
       "id": "openai/gpt-4.1-fast",
       "route": "vercel/openai/gpt-4.1-fast",
       "tier": "monthly",
+      "rates": [
+        3.5,
+        14.0
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": false,
       "context": 1047576
     },
     {
@@ -1093,8 +1555,13 @@
       "id": "openai/gpt-4.1-mini",
       "route": "vercel/openai/gpt-4.1-mini",
       "tier": "monthly",
+      "rates": [
+        0.4,
+        1.6
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": false,
       "context": 1047576
     },
     {
@@ -1102,8 +1569,13 @@
       "id": "openai/gpt-4.1-mini-fast",
       "route": "vercel/openai/gpt-4.1-mini-fast",
       "tier": "monthly",
+      "rates": [
+        0.7,
+        2.8
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": false,
       "context": 1047576
     },
     {
@@ -1111,8 +1583,13 @@
       "id": "openai/gpt-4.1-nano",
       "route": "vercel/openai/gpt-4.1-nano",
       "tier": "monthly",
+      "rates": [
+        0.1,
+        0.4
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": false,
       "context": 1047576
     },
     {
@@ -1120,8 +1597,13 @@
       "id": "openai/gpt-4o",
       "route": "vercel/openai/gpt-4o",
       "tier": "monthly",
+      "rates": [
+        2.5,
+        10.0
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": false,
       "context": 128000
     },
     {
@@ -1129,8 +1611,13 @@
       "id": "openai/gpt-4o-fast",
       "route": "vercel/openai/gpt-4o-fast",
       "tier": "monthly",
+      "rates": [
+        4.25,
+        17.0
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": false,
       "context": 128000
     },
     {
@@ -1138,8 +1625,13 @@
       "id": "openai/gpt-4o-mini",
       "route": "vercel/openai/gpt-4o-mini",
       "tier": "monthly",
+      "rates": [
+        0.15,
+        0.6
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": false,
       "context": 128000
     },
     {
@@ -1147,8 +1639,13 @@
       "id": "openai/gpt-4o-mini-fast",
       "route": "vercel/openai/gpt-4o-mini-fast",
       "tier": "monthly",
+      "rates": [
+        0.25,
+        1.0
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": false,
       "context": 128000
     },
     {
@@ -1156,8 +1653,13 @@
       "id": "openai/gpt-5",
       "route": "vercel/openai/gpt-5",
       "tier": "monthly",
+      "rates": [
+        1.25,
+        10.0
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 400000
     },
     {
@@ -1165,8 +1667,13 @@
       "id": "openai/gpt-5-codex",
       "route": "vercel/openai/gpt-5-codex",
       "tier": "monthly",
+      "rates": [
+        1.25,
+        10.0
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 400000
     },
     {
@@ -1174,8 +1681,13 @@
       "id": "openai/gpt-5-mini",
       "route": "vercel/openai/gpt-5-mini",
       "tier": "monthly",
+      "rates": [
+        0.25,
+        2.0
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 400000
     },
     {
@@ -1183,8 +1695,13 @@
       "id": "openai/gpt-5-nano",
       "route": "vercel/openai/gpt-5-nano",
       "tier": "monthly",
+      "rates": [
+        0.05,
+        0.4
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 400000
     },
     {
@@ -1192,8 +1709,13 @@
       "id": "openai/gpt-5.1-codex",
       "route": "vercel/openai/gpt-5.1-codex",
       "tier": "monthly",
+      "rates": [
+        1.25,
+        10.0
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 400000
     },
     {
@@ -1201,8 +1723,13 @@
       "id": "openai/gpt-5.1-codex-max",
       "route": "vercel/openai/gpt-5.1-codex-max",
       "tier": "monthly",
+      "rates": [
+        1.25,
+        10.0
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 400000
     },
     {
@@ -1210,8 +1737,13 @@
       "id": "openai/gpt-5.1-codex-mini",
       "route": "vercel/openai/gpt-5.1-codex-mini",
       "tier": "monthly",
+      "rates": [
+        0.25,
+        2.0
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 400000
     },
     {
@@ -1219,8 +1751,13 @@
       "id": "openai/gpt-5.1-thinking",
       "route": "vercel/openai/gpt-5.1-thinking",
       "tier": "monthly",
+      "rates": [
+        1.25,
+        10.0
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 400000
     },
     {
@@ -1228,8 +1765,13 @@
       "id": "openai/gpt-5.1-thinking-fast",
       "route": "vercel/openai/gpt-5.1-thinking-fast",
       "tier": "monthly",
+      "rates": [
+        2.5,
+        20.0
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 400000
     },
     {
@@ -1237,8 +1779,13 @@
       "id": "openai/gpt-5.2",
       "route": "vercel/openai/gpt-5.2",
       "tier": "monthly",
+      "rates": [
+        1.75,
+        14.0
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 400000
     },
     {
@@ -1246,8 +1793,13 @@
       "id": "openai/gpt-5.2-fast",
       "route": "vercel/openai/gpt-5.2-fast",
       "tier": "monthly",
+      "rates": [
+        3.5,
+        28.0
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 400000
     },
     {
@@ -1255,8 +1807,13 @@
       "id": "openai/gpt-5.4-nano",
       "route": "vercel/openai/gpt-5.4-nano",
       "tier": "monthly",
+      "rates": [
+        0.2,
+        1.25
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 400000
     },
     {
@@ -1264,8 +1821,13 @@
       "id": "openai/gpt-oss-120b",
       "route": "vercel/openai/gpt-oss-120b",
       "tier": "monthly",
+      "rates": [
+        0.35,
+        0.75
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 131072
     },
     {
@@ -1273,8 +1835,13 @@
       "id": "openai/gpt-oss-20b",
       "route": "vercel/openai/gpt-oss-20b",
       "tier": "monthly",
+      "rates": [
+        0.07,
+        0.3
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 131072
     },
     {
@@ -1282,8 +1849,13 @@
       "id": "openai/gpt-oss-safeguard-120b",
       "route": "vercel/openai/gpt-oss-safeguard-120b",
       "tier": "monthly",
+      "rates": [
+        0.15,
+        0.6
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 128000
     },
     {
@@ -1291,8 +1863,13 @@
       "id": "openai/gpt-oss-safeguard-20b",
       "route": "vercel/openai/gpt-oss-safeguard-20b",
       "tier": "monthly",
+      "rates": [
+        0.17,
+        0.36
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 131072
     },
     {
@@ -1300,8 +1877,13 @@
       "id": "openai/o3-mini",
       "route": "vercel/openai/o3-mini",
       "tier": "monthly",
+      "rates": [
+        1.1,
+        4.4
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 200000
     },
     {
@@ -1309,8 +1891,13 @@
       "id": "paperinstruments/ultramarine-1-flash",
       "route": "vercel/paperinstruments/ultramarine-1-flash",
       "tier": "monthly",
+      "rates": [
+        0.15,
+        0.5
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 1048576
     },
     {
@@ -1318,8 +1905,13 @@
       "id": "perplexity/sonar",
       "route": "vercel/perplexity/sonar",
       "tier": "monthly",
+      "rates": [
+        0.25,
+        2.5
+      ],
       "tools": false,
       "vision": true,
+      "reasoning": true,
       "context": 127000
     },
     {
@@ -1327,8 +1919,13 @@
       "id": "quiverai/arrow-2",
       "route": "vercel/quiverai/arrow-2",
       "tier": "monthly",
+      "rates": [
+        4.0,
+        20.0
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 131072
     },
     {
@@ -1336,8 +1933,13 @@
       "id": "quiverai/arrow-2-telos",
       "route": "vercel/quiverai/arrow-2-telos",
       "tier": "monthly",
+      "rates": [
+        6.0,
+        30.0
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 131072
     },
     {
@@ -1345,8 +1947,13 @@
       "id": "quiverai/arrow-2.5",
       "route": "vercel/quiverai/arrow-2.5",
       "tier": "monthly",
+      "rates": [
+        4.0,
+        20.0
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 131072
     },
     {
@@ -1354,8 +1961,13 @@
       "id": "quiverai/arrow-2.5-telos",
       "route": "vercel/quiverai/arrow-2.5-telos",
       "tier": "monthly",
+      "rates": [
+        6.0,
+        30.0
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 131072
     },
     {
@@ -1363,8 +1975,13 @@
       "id": "scaledown/scaledown-summarize-1",
       "route": "vercel/scaledown/scaledown-summarize-1",
       "tier": "monthly",
+      "rates": [
+        0.05,
+        0.0
+      ],
       "tools": false,
       "vision": false,
+      "reasoning": false,
       "context": 1000000
     },
     {
@@ -1372,8 +1989,13 @@
       "id": "stepfun/step-3.7-flash",
       "route": "vercel/stepfun/step-3.7-flash",
       "tier": "monthly",
+      "rates": [
+        0.2,
+        1.15
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 256000
     },
     {
@@ -1381,8 +2003,13 @@
       "id": "tencent/hy-mt2-lite",
       "route": "vercel/tencent/hy-mt2-lite",
       "tier": "monthly",
+      "rates": [
+        0.044,
+        0.177
+      ],
       "tools": false,
       "vision": false,
+      "reasoning": false,
       "context": 8000
     },
     {
@@ -1390,8 +2017,13 @@
       "id": "tencent/hy-mt2-plus",
       "route": "vercel/tencent/hy-mt2-plus",
       "tier": "monthly",
+      "rates": [
+        0.074,
+        0.295
+      ],
       "tools": false,
       "vision": false,
+      "reasoning": false,
       "context": 8000
     },
     {
@@ -1399,8 +2031,13 @@
       "id": "tencent/hy-mt2-pro",
       "route": "vercel/tencent/hy-mt2-pro",
       "tier": "monthly",
+      "rates": [
+        0.074,
+        0.295
+      ],
       "tools": false,
       "vision": false,
+      "reasoning": false,
       "context": 8000
     },
     {
@@ -1408,8 +2045,13 @@
       "id": "tencent/hy3",
       "route": "vercel/tencent/hy3",
       "tier": "monthly",
+      "rates": [
+        0.132,
+        0.528
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 262144
     },
     {
@@ -1417,8 +2059,13 @@
       "id": "tencent/hy4-flash",
       "route": "vercel/tencent/hy4-flash",
       "tier": "monthly",
+      "rates": [
+        0.07,
+        0.281
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 1024000
     },
     {
@@ -1426,8 +2073,13 @@
       "id": "thinkingmachines/inkling-2-mini",
       "route": "vercel/thinkingmachines/inkling-2-mini",
       "tier": "monthly",
+      "rates": [
+        0.034,
+        0.135
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 1048576
     },
     {
@@ -1435,8 +2087,13 @@
       "id": "thinkingmachines/inkling-2-small",
       "route": "vercel/thinkingmachines/inkling-2-small",
       "tier": "monthly",
+      "rates": [
+        0.3,
+        1.0
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 1048576
     },
     {
@@ -1444,8 +2101,13 @@
       "id": "xiaomi/mimo-v2.6-flash",
       "route": "vercel/xiaomi/mimo-v2.6-flash",
       "tier": "monthly",
+      "rates": [
+        0.112,
+        0.224
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 1048576
     },
     {
@@ -1453,8 +2115,13 @@
       "id": "zai/glm-4.5",
       "route": "vercel/zai/glm-4.5",
       "tier": "monthly",
+      "rates": [
+        0.6,
+        2.2
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 128000
     },
     {
@@ -1462,8 +2129,13 @@
       "id": "zai/glm-4.5-air",
       "route": "vercel/zai/glm-4.5-air",
       "tier": "monthly",
+      "rates": [
+        0.2,
+        1.1
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 128000
     },
     {
@@ -1471,8 +2143,13 @@
       "id": "zai/glm-4.5v",
       "route": "vercel/zai/glm-4.5v",
       "tier": "monthly",
+      "rates": [
+        0.6,
+        1.8
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 66000
     },
     {
@@ -1480,8 +2157,13 @@
       "id": "zai/glm-4.6",
       "route": "vercel/zai/glm-4.6",
       "tier": "monthly",
+      "rates": [
+        0.6,
+        2.2
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 204800
     },
     {
@@ -1489,8 +2171,13 @@
       "id": "zai/glm-4.7",
       "route": "vercel/zai/glm-4.7",
       "tier": "monthly",
+      "rates": [
+        0.4,
+        1.75
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 204800
     },
     {
@@ -1498,8 +2185,13 @@
       "id": "zai/glm-4.7-flash",
       "route": "vercel/zai/glm-4.7-flash",
       "tier": "monthly",
+      "rates": [
+        0.07,
+        0.4
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 200000
     },
     {
@@ -1507,8 +2199,13 @@
       "id": "zai/glm-4.7-flashx",
       "route": "vercel/zai/glm-4.7-flashx",
       "tier": "monthly",
+      "rates": [
+        0.06,
+        0.4
+      ],
       "tools": true,
       "vision": false,
+      "reasoning": true,
       "context": 200000
     },
     {
@@ -1516,8 +2213,13 @@
       "id": "zai/glm-5v-turbo",
       "route": "vercel/zai/glm-5v-turbo",
       "tier": "monthly",
+      "rates": [
+        1.2,
+        4.0
+      ],
       "tools": true,
       "vision": true,
+      "reasoning": true,
       "context": 200000
     },
     {
@@ -1562,7 +2264,13 @@
       "route": "cloudflare-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
       "tier": "free",
       "tools": true,
-      "vision": false
+      "vision": false,
+      "context": 24000,
+      "rates": [
+        26668,
+        204805
+      ],
+      "reasoning": false
     },
     {
       "provider": "cloudflare-ai",
@@ -1570,7 +2278,13 @@
       "route": "cloudflare-ai/@cf/mistralai/mistral-small-3.1-24b-instruct",
       "tier": "free",
       "tools": true,
-      "vision": false
+      "vision": false,
+      "context": 128000,
+      "rates": [
+        31876,
+        50488
+      ],
+      "reasoning": false
     },
     {
       "provider": "cloudflare-ai",
@@ -1578,7 +2292,13 @@
       "route": "cloudflare-ai/@cf/meta/llama-3.2-11b-vision-instruct",
       "tier": "free",
       "tools": false,
-      "vision": true
+      "vision": true,
+      "context": 128000,
+      "rates": [
+        4410,
+        61493
+      ],
+      "reasoning": false
     },
     {
       "provider": "cloudflare-ai",
@@ -1586,7 +2306,13 @@
       "route": "cloudflare-ai/@cf/meta/llama-4-scout-17b-16e-instruct",
       "tier": "free",
       "tools": true,
-      "vision": true
+      "vision": true,
+      "context": 131000,
+      "rates": [
+        24545,
+        77273
+      ],
+      "reasoning": false
     },
     {
       "provider": "cloudflare-ai",
@@ -1594,7 +2320,14 @@
       "route": "cloudflare-ai/@cf/qwen/qwen2.5-coder-32b-instruct",
       "tier": "free",
       "tools": false,
-      "vision": false
+      "vision": false,
+      "context": 32768,
+      "rates": [
+        60000,
+        90909
+      ],
+      "reasoning": false,
+      "coding": true
     },
     {
       "provider": "cloudflare-ai",
@@ -1602,7 +2335,13 @@
       "route": "cloudflare-ai/@cf/qwen/qwen3.8-27b",
       "tier": "free",
       "tools": true,
-      "vision": true
+      "vision": true,
+      "context": 262144,
+      "rates": [
+        40909,
+        290909
+      ],
+      "reasoning": true
     },
     {
       "provider": "cloudflare-ai",
@@ -1610,7 +2349,13 @@
       "route": "cloudflare-ai/@cf/aisingapore/gemma-sea-lion-v4-27b-it",
       "tier": "free",
       "tools": false,
-      "vision": false
+      "vision": false,
+      "context": 128000,
+      "rates": [
+        31876,
+        50488
+      ],
+      "reasoning": false
     },
     {
       "provider": "cloudflare-ai",
@@ -1618,7 +2363,13 @@
       "route": "cloudflare-ai/@cf/ibm-granite/granite-4.0-h-micro",
       "tier": "free",
       "tools": true,
-      "vision": false
+      "vision": false,
+      "context": 131000,
+      "rates": [
+        1542,
+        10158
+      ],
+      "reasoning": false
     },
     {
       "provider": "cloudflare-ai",
@@ -1626,7 +2377,13 @@
       "route": "cloudflare-ai/@cf/zai-org/glm-4.7-flash",
       "tier": "free",
       "tools": true,
-      "vision": false
+      "vision": false,
+      "context": 131072,
+      "rates": [
+        5500,
+        36400
+      ],
+      "reasoning": true
     },
     {
       "provider": "cloudflare-ai",
@@ -1634,7 +2391,13 @@
       "route": "cloudflare-ai/@cf/google/gemma-4-26b-a4b-it",
       "tier": "free",
       "tools": true,
-      "vision": true
+      "vision": true,
+      "context": 256000,
+      "rates": [
+        9091,
+        27273
+      ],
+      "reasoning": true
     },
     {
       "provider": "nvidia",
@@ -1706,7 +2469,9 @@
       "provider": "zai-free",
       "id": "glm-4.5-flash",
       "route": "zai-free/glm-4.5-flash",
-      "tier": "free"
+      "tier": "free",
+      "coding": true,
+      "reasoning": true
     },
     {
       "provider": "zai-free",
@@ -1718,49 +2483,73 @@
       "provider": "cohere-chat",
       "id": "command-a-plus-05-2026",
       "route": "cohere-chat/command-a-plus-05-2026",
-      "tier": "evaluation"
+      "tier": "evaluation",
+      "translation": false,
+      "vision": false,
+      "reasoning": false
     },
     {
       "provider": "cohere-chat",
       "id": "command-a-03-2025",
       "route": "cohere-chat/command-a-03-2025",
-      "tier": "evaluation"
+      "tier": "evaluation",
+      "translation": false,
+      "vision": false,
+      "reasoning": false
     },
     {
       "provider": "cohere-chat",
       "id": "command-a-reasoning-08-2025",
       "route": "cohere-chat/command-a-reasoning-08-2025",
-      "tier": "evaluation"
+      "tier": "evaluation",
+      "translation": false,
+      "vision": false,
+      "reasoning": true
     },
     {
       "provider": "cohere-chat",
       "id": "command-a-vision-07-2025",
       "route": "cohere-chat/command-a-vision-07-2025",
-      "tier": "evaluation"
+      "tier": "evaluation",
+      "translation": false,
+      "vision": true,
+      "reasoning": false
     },
     {
       "provider": "cohere-chat",
       "id": "command-a-translate-08-2025",
       "route": "cohere-chat/command-a-translate-08-2025",
-      "tier": "evaluation"
+      "tier": "evaluation",
+      "translation": true,
+      "vision": false,
+      "reasoning": false
     },
     {
       "provider": "cohere-chat",
       "id": "command-r-08-2024",
       "route": "cohere-chat/command-r-08-2024",
-      "tier": "evaluation"
+      "tier": "evaluation",
+      "translation": false,
+      "vision": false,
+      "reasoning": false
     },
     {
       "provider": "cohere-chat",
       "id": "command-r-plus-08-2024",
       "route": "cohere-chat/command-r-plus-08-2024",
-      "tier": "evaluation"
+      "tier": "evaluation",
+      "translation": false,
+      "vision": false,
+      "reasoning": false
     },
     {
       "provider": "cohere-chat",
       "id": "command-r7b-12-2024",
       "route": "cohere-chat/command-r7b-12-2024",
-      "tier": "evaluation"
+      "tier": "evaluation",
+      "translation": false,
+      "vision": false,
+      "reasoning": false
     },
     {
       "provider": "cerebras",
@@ -1862,25 +2651,29 @@
       "provider": "ollama-local",
       "id": "qwen2.5-coder:0.5b",
       "route": "ollama-local/qwen2.5-coder:0.5b",
-      "tier": "local"
+      "tier": "local",
+      "coding": true
     },
     {
       "provider": "ollama-local",
       "id": "qwen2.5-coder:1.5b",
       "route": "ollama-local/qwen2.5-coder:1.5b",
-      "tier": "local"
+      "tier": "local",
+      "coding": true
     },
     {
       "provider": "ollama-local",
       "id": "qwen2.5-coder:3b",
       "route": "ollama-local/qwen2.5-coder:3b",
-      "tier": "local"
+      "tier": "local",
+      "coding": true
     },
     {
       "provider": "ollama-local",
       "id": "qwen2.5-coder:7b",
       "route": "ollama-local/qwen2.5-coder:7b",
-      "tier": "local"
+      "tier": "local",
+      "coding": true
     },
     {
       "provider": "ollama-local",

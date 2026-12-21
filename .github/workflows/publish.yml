@@ -2,6 +2,7 @@ name: Refresh and publish
 on:
   schedule:
     - cron: '41 4 * * *'
+    - cron: '41 0-3,5-23 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -25,7 +26,11 @@ jobs:
         with:
           python-version: '3.13'
       - run: python -m unittest -v
-      - run: python build.py --check
+      - name: Refresh directory daily or on demand
+        id: catalog
+        if: github.event_name != 'schedule' || github.event.schedule == '41 4 * * *'
+        run: python build.py --check
+      - run: python monitor.py
       - name: Save updated data
         run: |
           git config user.name 'github-actions[bot]'
@@ -37,6 +42,14 @@ jobs:
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
           path: site
+      - name: Notify configured channels of new free routes
+        if: steps.catalog.outcome == 'success'
+        continue-on-error: true
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python notify.py
   deploy:
     needs: build
     runs-on: ubuntu-latest

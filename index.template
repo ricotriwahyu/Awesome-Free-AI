@@ -24,6 +24,7 @@
       <h1>{{headline}} <span>{{accentLine}}</span></h1>
       <p>{{intro}}</p>
       <label class="search"><span data-i="search"></span><input type="search" id="query" aria-label="Search tools" placeholder="{{placeholder}}"><kbd>/</kbd></label>
+      <div class="insight-links"><a href="insights.html">API leaderboard ↗</a><a href="insights.html#changes">New models ↗</a><a href="insights.html#calculator">Quota calculator ↗</a></div>
     </section>
     <div class="layout">
       <aside><h2>Categories</h2><div id="categories"></div>

@@ -6,6 +6,8 @@
   <meta name="description" content="Find free LLM API providers, get your own key, and copy model IDs and 9Router routes. Check account integration support for Antigravity, Kiro and CodeBuddy.">
   <link rel="icon" href="orbit.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="models.css">
   <script defer src="models.js"></script>
+  <script defer src="workbench.js"></script>
+  <link rel="alternate" type="application/rss+xml" title="New free routes" href="alerts.xml">
 </head>
 <body>
   <header><nav class="wrap">
@@ -18,7 +20,7 @@
     <section class="intro"><div class="eyebrow"><i></i>9Router setup guide <em>/</em><span id="total"></span></div>
       <h1>Free LLM <span>APIs.</span></h1>
       <p>Choose a provider, check its free allowance, then copy the route for your client. Keys stay with you.</p>
-      <div class="links"><a href="#setup">Setup guide ↓</a><a href="#accounts">Antigravity, Kiro &amp; CodeBuddy ↓</a><a href="models.json">JSON ↗</a></div>
+      <div class="links"><a href="insights.html">Health &amp; rankings ↗</a><a href="insights.html#calculator">Quota calculator ↗</a><a href="insights.html#changes">New models &amp; alerts ↗</a><a href="#setup">Setup ↓</a><a href="models.json">JSON ↗</a></div>
     </section>
     <div id="tiers" aria-label="Access type"></div>
     <div class="workspace">
@@ -27,7 +29,13 @@
         <input type="search" id="find" aria-label="Find a model" placeholder="Search model or provider…">
         <select id="feature" aria-label="Capability"><option value="">All capabilities</option><option value="tools">Tool calling</option><option value="vision">Image input</option><option value="long">128K+ context</option></select>
       </div>
+      <div class="refine">
+        <select id="task" aria-label="Recommend models by task"><option value="">All use cases</option><option value="coding">Coding</option><option value="reasoning">Reasoning</option><option value="vision">Vision</option><option value="translation">Translation</option><option value="agents">Tool-using agents</option></select>
+        <label><input type="checkbox" id="cardless">No credit card</label>
+        <a id="latest" href="insights.html#changes">New routes ↗</a>
+      </div>
       <div id="status">Loading model catalog…</div>
+      <div id="compareTray" hidden><span id="compareCount"></span><div class="space"></div><button id="clearCompare">Clear</button><button class="primary" id="compareNow">Compare</button></div>
       <div id="providerInfo"></div>
       <div id="routes"></div><p id="none" hidden>No matching routes. <button id="reset">Clear filters</button></p>
       <button id="more" hidden>Show more</button></section>
@@ -50,4 +58,5 @@
     </details>
     <footer><a href="./">← All AI tools</a><a href="https://github.com/ricotriwahyu/Awesome-Free-AI/issues/new?template=resource.yml">Report a change ↗</a></footer>
   </main>
+  <dialog id="workbench" aria-labelledby="workTitle"><form method="dialog"><button class="close" aria-label="Close">✕</button></form><h2 id="workTitle"></h2><div id="workContent"></div></dialog>
 </body></html>

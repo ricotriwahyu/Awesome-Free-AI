@@ -1,4 +1,11 @@
 .intro{padding:46px 0 36px;background:url(orbit.svg) no-repeat 95% center/auto 105%}
+.refine,.extras,.configFields,#compareTray{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.refine{margin:14px 0 5px;color:#bfc0cc;font-size:13px}.refine label{cursor:pointer;gap:5px}.refine a{margin-left:auto}.refine select,.configFields select,.calcForm select,.calcForm input{background:var(--panel);color:var(--ink);font:inherit;border:1px solid #373742;border-radius:8px;padding:10px 12px;min-width:0;max-width:100%}
+.extras{margin-top:9px;font-size:12px;color:#cebedf;gap:16px}.extras button{min-height:26px}.extras button[aria-pressed=true]{color:#a3edc3}.extras a{color:inherit}.extras a:hover,.extras button:hover{color:white}
+#compareTray{position:sticky;top:6px;z-index:4;background:#29233b;border:1px solid #66568b;padding:10px 14px;border-radius:12px;margin-bottom:12px;font-size:13px;box-shadow:0 6px 25px #0006}#compareTray button{height:34px}button:disabled{opacity:.5;cursor:default}
+#workbench{width:min(840px,94%);max-width:94%;max-height:90dvh}#workbench h2{margin:0 0 18px}#workbench p{color:var(--dim);font-size:13px;line-height:1.6;overflow-wrap:anywhere}.configFields{margin:15px 0}#workbench pre{border:1px solid #333340;border-radius:12px;padding:16px;background:#0d0e12;overflow:auto;color:#dbd2ed;font:13px/1.65 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.tableWrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px;line-height:1.5}th,td{padding:13px 11px;border-bottom:1px solid #33343e;vertical-align:top}th{color:#b7b7c4;font-weight:550}#workbench td{min-width:160px;overflow-wrap:anywhere}#workbench th{min-width:105px;position:sticky;left:0;background:#17181d}#workbench tr:first-child td{color:#d0baff}
+@media(max-width:570px){#workbench{padding:18px}.refine a{margin:0}.configFields select{width:100%}#compareTray{gap:6px;padding:9px}.extras{gap:12px}}
 .intro h1{margin:18px 0}.intro p{max-width:min(600px,60%);font-size:16px}
 main p,li,#status{color:#b8b9c5;line-height:1.65}main a,#none button{display:inline-flex;color:var(--accent);font-weight:500}main a:hover{text-decoration:underline}
 .links,.actions,.bar,.route,.provider-head,#tiers,.access-tabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.intro .links{margin-top:20px;gap:23px;font-size:13px}
