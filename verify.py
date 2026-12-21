@@ -1,0 +1,50 @@
+"""Optional browser smoke test and README screenshot (Playwright + Chrome)."""
+import json
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+
+from playwright.sync_api import sync_playwright
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+with ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory='site')) as server, sync_playwright() as p:
+    Thread(target=server.serve_forever, daemon=True).start()
+    browser = p.chromium.launch(channel='chrome')
+    page = browser.new_page(viewport={'width': 1440, 'height': 920})
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
+    page.goto(f'http://127.0.0.1:{server.server_port}/', wait_until='networkidle')
+    items = json.loads(Path('site/resources.json').read_text(encoding='utf-8'))['items']
+    assert page.locator('article').count() == len(items), errors
+    page.screenshot(path='preview.png')
+    page.keyboard.press('/')
+    page.keyboard.type(items[0]['name'])
+    page.locator('article .save').first.click()
+    page.locator('article .title').first.click()
+    assert page.locator('dialog .primary').get_attribute('href') == items[0]['url']
+    page.keyboard.press('Escape')
+    page.reload(wait_until='networkidle')
+    page.locator('#saved').click()
+    assert page.locator('article').count() == 1
+    page.locator('#explore').click()
+    page.locator('#filters').click()
+    page.locator('#options input').first.check()
+    assert page.locator('article').count() == sum(r['card'] == 'No' for r in items)
+    page.locator('#query').fill('zzzzmissing')
+    page.locator('#reset').click()
+    for width in (390, 768, 1024, 1280):
+        page.set_viewport_size({'width': width, 'height': 844})
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
+    page.locator('#categories button').nth(1).click()
+    assert page.locator('article').count() == sum(r['category'] == items[0]['category'] for r in items)
+    assert not errors, errors
+    browser.close()
+    server.shutdown()
+    print('Browser checks passed')

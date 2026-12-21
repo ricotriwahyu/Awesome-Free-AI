@@ -1,0 +1,34 @@
+name	category	icon	color	card	model	description	limit	url	reviewed
+Claude	Assistants	claude	fa9668	Unknown	Hosted	Draft documents, analyze text and work through code in chat.	Usage windows of 5 hours and 1 week	https://claude.com/pricing	2026-12-21
+Gemini API	Model APIs	googlegemini	73b1ff	Unknown	Hosted	Build multimodal apps using Google AI Studio and the Gemini API.	Selected models · variable rate limits	https://ai.google.dev/gemini-api/docs/pricing	2026-12-21
+Ollama	Local models	ollama	ffffff	No	Open source	Download and run language models on your own computer.	Local hardware · model licenses vary	https://github.com/ollama/ollama	2026-12-21
+GitHub Copilot	Coding	githubcopilot	ffffff	No	Hosted	Get inline code suggestions and help inside your editor.	2,000 completions / month	https://github.com/features/copilot/plans	2026-12-21
+Hugging Face Spaces	Compute	huggingface	ffca37	Unknown	Hosted	Host a live model demo or an interactive machine learning app.	2 CPU cores · 16 GB RAM	https://huggingface.co/docs/hub/spaces-overview	2026-12-21
+ComfyUI	Images	comfyui	8aa5ff	No	Open source	Build node-based image and video generation workflows.	Local install · models separate	https://github.com/Comfy-Org/ComfyUI	2026-12-21
+ChatGPT	Assistants	openai	55d7b9	Unknown	Hosted	Work through questions, write text, and explore uploaded files.	Limited advanced tools and uploads	https://chatgpt.com/pricing/	2026-12-21
+Grammarly	Writing	grammarly	3eddba	Unknown	Hosted	Fix spelling and grammar and check the tone of your writing.	Basic corrections and tone detection	https://www.grammarly.com/plans	2026-12-21
+OpenRouter	Model APIs	openrouter	b59aff	Unknown	Hosted	Try multiple free model endpoints with one API key.	50 free requests / day at base tier	https://openrouter.ai/docs/api/reference/limits	2026-12-21
+GroqCloud	Model APIs	groq	ff8866	Unknown	Hosted	Prototype text inference and audio processing on hosted models.	Per-model token and request quotas	https://console.groq.com/docs/rate-limits	2026-12-21
+Workers AI	Model APIs	cloudflare	ff9339	Unknown	Hosted	Serve models for text, embeddings, translation and vision.	10,000 neurons / day	https://developers.cloudflare.com/workers-ai/platform/pricing/	2026-12-21
+Jan	Local models	jan	c7acff	No	Open source	Chat with local models in an offline desktop app.	Local inference · cloud APIs optional	https://github.com/janhq/jan	2026-12-21
+llama.cpp	Local models	llamacpp	c3e7ff	No	Open source	Run quantized GGUF models on CPUs and GPUs.	Own hardware and model weights	https://github.com/ggml-org/llama.cpp	2026-12-21
+GPT4All	Local models	gpt4all	8fe4da	No	Open source	Chat with downloaded models and search local documents.	Local inference · compatible models	https://github.com/nomic-ai/gpt4all	2026-12-21
+Aider	Coding	aider	80df8b	No	Open source	Pair program in a terminal with a local language model.	Local model free · paid APIs optional	https://github.com/aider-ai/aider	2026-12-21
+Continue	Coding	continue	ff9477	No	Open source	Connect a local model to development tools for code assistance.	Local setup · hosted inference separate	https://github.com/continuedev/continue	2026-12-21
+Mistral Vibe	Coding	mistralai	ff9e45	Unknown	Hosted	Explore a coding agent and experiment in Mistral Studio.	Monthly allowance · excludes API use	https://docs.mistral.ai/deployment/ai-studio/tier/	2026-12-21
+Google Colab	Compute	googlecolab	f9bb46	Unknown	Hosted	Run Python notebooks with optional hardware accelerators.	Variable compute and session limits	https://colab.google/	2026-12-21
+InvokeAI	Images	invokeai	f5b4ff	No	Open source	Generate artwork and refine sections of an image on a canvas.	Local community software · own GPU	https://github.com/invoke-ai/InvokeAI	2026-12-21
+Upscayl	Images	upscayl	77d2ff	No	Open source	Increase image resolution with a local desktop upscaler.	Compatible GPU required	https://github.com/upscayl/upscayl	2026-12-21
+Diffusers	Images	huggingface	ffca37	No	Open source	Build diffusion pipelines for images, video, and audio in Python.	Own compute · model terms vary	https://github.com/huggingface/diffusers	2026-12-21
+ElevenLabs	Audio	elevenlabs	ffffff	Unknown	Hosted	Try text-to-speech, transcription and sound effects.	Limited monthly usage · noncommercial	https://elevenlabs.io/pricing	2026-12-21
+Whisper	Audio	openai	64d9cb	No	Open source	Transcribe audio and translate speech into English locally.	Own compute · downloadable models	https://github.com/openai/whisper	2026-12-21
+whisper.cpp	Audio	whispercpp	84acff	No	Open source	Transcribe speech offline on desktop, mobile or embedded CPUs.	Local hardware · no API required	https://github.com/ggml-org/whisper.cpp	2026-12-21
+faster-whisper	Audio	fasterwhisper	d1bcff	No	Open source	Run efficient batched transcription using CTranslate2.	Own CPU or compatible GPU	https://github.com/SYSTRAN/faster-whisper	2026-12-21
+Docling	Documents	docling	9dc0f4	No	Open source	Extract tables, layouts and structured content from PDFs.	Local processing · model terms vary	https://github.com/docling-project/docling	2026-12-21
+PaddleOCR	Documents	paddlepaddle	77b7ff	No	Open source	Recognize text and document structure in scanned images.	Local inference · own compute	https://github.com/PaddlePaddle/PaddleOCR	2026-12-21
+MarkItDown	Documents	markdown	ffffff	No	Open source	Convert office files and PDFs to Markdown for language models.	Local conversion · optional APIs extra	https://github.com/microsoft/markitdown	2026-12-21
+Transformers	Frameworks	huggingface	ffca37	No	Open source	Train and run pretrained text, audio and vision models.	Own compute · model terms vary	https://github.com/huggingface/transformers	2026-12-21
+PyTorch	Frameworks	pytorch	ff7b65	No	Open source	Train neural networks and experiment with GPU tensors.	Local library · own compute	https://github.com/pytorch/pytorch	2026-12-21
+MLX	Frameworks	apple	ffffff	No	Open source	Train and run machine learning models on Apple silicon.	Own compatible hardware	https://github.com/ml-explore/mlx	2026-12-21
+Gradio	Frameworks	gradio	ffad47	No	Open source	Create interactive Python demos for machine learning models.	Run locally · hosted compute separate	https://github.com/gradio-app/gradio	2026-12-21
+vLLM	Frameworks	vllm	7acbff	No	Open source	Serve language models with batched inference and streaming.	Self-hosted · own infrastructure	https://github.com/vllm-project/vllm	2026-12-21

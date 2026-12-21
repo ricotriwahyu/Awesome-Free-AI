@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 350">
+ <defs>
+  <radialGradient id="glow"><stop stop-color="#8057ff" stop-opacity=".56"/><stop offset="1" stop-color="#6a2eff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="core" x2=".6" y2="1"><stop stop-color="#effaff"/><stop offset=".38" stop-color="#b398ff"/><stop offset=".68" stop-color="#7041ef"/><stop offset="1" stop-color="#edabff"/></linearGradient>
+  <linearGradient id="light" x2="1" y2=".2"><stop stop-color="#7652ea"/><stop offset=".52" stop-color="#efe7ff"/><stop offset="1" stop-color="#c899ff"/></linearGradient>
+  <path id="star" d="M0-108C14-29 29-14 108 0 29 14 14 29 0 108-14 29-29 14-108 0-29-14-14-29 0-108Z"/>
+  <g id="orbit" fill="none" stroke="url(#light)"><ellipse rx="183" ry="56"/><ellipse rx="202" ry="67" opacity=".5" stroke-dasharray="3 6"/><circle cx="183" r="6" fill="#cdb6ff"/><circle cx="-121" cy="42" r="4" fill="white"/></g>
+ </defs>
+ <g transform="translate(305 176)"><ellipse rx="250" ry="178" fill="url(#glow)"/>
+ <use href="#orbit" transform="rotate(-28)"/><use href="#orbit" transform="rotate(25)" opacity=".72"/>
+ <use href="#star" fill="url(#core)" stroke="#d9c4ff" stroke-width="2"/>
+ <path d="M0-108V0L108 0Q12-12 0-108M0 108V0L-108 0Q-12 12 0 108" fill="#ffffff" opacity=".27"/>
+ <use href="#star" fill="none" stroke="#ffffff" transform="scale(.68)"/><use href="#star" fill="white" transform="scale(.29)"/>
+ <use href="#star" transform="translate(-148 -100) scale(.19)" fill="#ad9bff"/><use href="#star" transform="translate(124 104) scale(.25)" fill="#edddff"/>
+ <path d="M-209 0H210M0-152V152" stroke="#c5b6ff" stroke-dasharray="2 6" opacity=".5"/></g>
+</svg>

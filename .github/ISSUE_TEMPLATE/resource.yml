@@ -1,0 +1,23 @@
+name: Suggest a resource or correction
+description: Add a free tool, update its limits, or flag a discontinued plan.
+title: '[Resource] '
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Resource name
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official pricing or documentation URL
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change?
+      description: Include the free limits, card requirements, and date checked.
+    validations:
+      required: true
