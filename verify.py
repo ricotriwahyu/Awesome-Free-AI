@@ -45,11 +45,27 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory='site
     assert page.locator('article').count() == sum(r['card'] == 'No' for r in items)
     page.locator('#query').fill('zzzzmissing')
     page.locator('#reset').click()
-    for width in (390, 768, 1024, 1280):
+    for width in (360, 390, 768, 1024, 1280):
         page.set_viewport_size({'width': width, 'height': 844})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
     page.locator('#categories button').nth(1).click()
     assert page.locator('article').count() == sum(r['category'] == items[0]['category'] for r in items)
+    page.locator('.models-nav').click()
+    page.wait_for_selector('.route')
+    models = json.loads(Path('site/models.json').read_text(encoding='utf-8'))['models']
+    assert page.locator('.route').count() == len(models)
+    page.context.grant_permissions(['clipboard-read', 'clipboard-write'])
+    page.locator('#provider').select_option('groq')
+    page.locator('#find').fill('gpt-oss-120b')
+    assert page.locator('.route').count() == 1
+    for i, expected in enumerate(['openai/gpt-oss-120b', 'groq/openai/gpt-oss-120b']):
+        page.locator('.route button').nth(i).click()
+        assert page.evaluate('navigator.clipboard.readText()') == expected
+    page.locator('#providers article').first.locator('button').first.click()
+    assert page.locator('.route').count() == sum(m['provider'] == 'openrouter' for m in models)
+    for width in (320, 390, 768, 1280):
+        page.set_viewport_size({'width': width, 'height': 844})
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
     assert not errors, errors
     browser.close()
     server.shutdown()
