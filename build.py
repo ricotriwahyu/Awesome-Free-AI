@@ -18,6 +18,19 @@ REPO = CONFIG['repo']
 HOME = f'https://ricotriwahyu.github.io/{REPO}/'
 GIT = f'https://github.com/ricotriwahyu/{REPO}'
 TODAY = datetime.now(UTC).date().isoformat()
+OFFLINE = {
+    'Ollama', 'Jan', 'GPT4All', 'llama.cpp', 'llamafile', 'MLX LM', 'Argos Translate',
+    'Whisper', 'whisper.cpp', 'faster-whisper', 'Tesseract', 'OCRmyPDF', 'EasyOCR',
+    'Docling', 'PaddleOCR', 'Upscayl', 'ComfyUI', 'InvokeAI', 'rembg', 'Real-ESRGAN',
+    'Kokoro', 'Piper', 'Silero VAD', 'Basic Pitch', 'Video2X', 'AnythingLLM',
+}
+FREE_API = {'Gemini API', 'GroqCloud', 'OpenRouter', 'Workers AI', 'Tavily', 'Firecrawl'}
+EXTERNAL_MODEL = {
+    'OpenCode', 'Cline', 'Qwen Code', 'Continue', 'Aider', 'llama.vim', 'Flowise',
+    'Langflow', 'LibreChat', 'Khoj', 'LLM CLI', 'LangChain', 'LlamaIndex', 'Haystack',
+    'Ragas', 'LM Evaluation Harness', 'ONNX Runtime', 'PEFT', 'Unsloth', 'TRL', 'Axolotl',
+    'LLaMA Factory', 'CTranslate2', 'vLLM', 'llama.cpp', 'ComfyUI', 'InvokeAI', 'LLM CLI',
+}
 
 
 def probe(url):
@@ -47,6 +60,10 @@ def read_rows():
             raise ValueError(f'Invalid entry: {r["name"]}')
         if not (SITE / 'assets' / (r['icon'] + '.svg')).exists():
             r['icon'] = ''
+        r['offline'] = r['name'] in OFFLINE
+        r['freeApi'] = r['name'] in FREE_API
+        r['bringModel'] = r['name'] in EXTERNAL_MODEL or r['category'] == 'Agents'
+        r['oneTime'] = r['name'] == 'Runway'
     return rows
 
 
@@ -85,12 +102,13 @@ def publish(rows, previous):
              f'**[Browse the directory]({HOME})** · [JSON](site/resources.json) · [CSV](site/resources.csv) · [Suggest a tool]({GIT}/issues/new?template=resource.yml)', '',
              f'![Directory preview](preview.png)', '',
              f'**{len(rows)} resources** across **{len(categories)} categories** · Updated {TODAY} UTC', '',
-             'Daily checks track link availability. Limits and card requirements are reviewed manually. Unknown means the requirement was not confirmed. Follow the source links for current terms. Local tools may require your own hardware.', '']
+             f'**Quick filters:** [Offline after setup]({HOME}?filter=offline) · [Free API]({HOME}?filter=freeApi) · [Bring a model]({HOME}?filter=bringModel) · [Hosted]({HOME}?filter=hosted)', '',
+             'Daily checks track links. Usage limits and card requirements are reviewed manually. Unknown means the card policy was not confirmed. Offline means a local workflow is available after setup and model downloads. Free software may need your own hardware, separately licensed weights or a paid inference provider. The listed free allowance is not a commercial license.', '']
     for category in categories:
-        lines.extend([f'## {category}', '', '| Resource | Free allowance | Card | Reviewed |', '| --- | --- | --- | --- |'])
+        lines.extend([f'## {category}', '', '| Resource | Free allowance | Type | Card | Reviewed |', '| --- | --- | --- | --- | --- |'])
         for r in rows:
             if r['category'] == category:
-                lines.append('| [{name}]({url}) | {limit} | {card} | {reviewed} |'.format(**r))
+                lines.append('| [{name}]({url}) | {limit} | {model} | {card} | {reviewed} |'.format(**r))
         lines.append('')
     lines.extend(['## Contributing', '', 'Submit a source-backed correction through Issues, or edit `resources.tsv` and open a pull request. Include an official HTTPS link, plan limits, and review date. Remove discontinued offers from the TSV to archive them on the next build.', '',
                   'Use Python 3.11+. Run `python build.py` for an offline build, `python build.py --check` for live link checks, then `python -m http.server 8000 --directory site`. Open http://localhost:8000. Optional: `python assets.py` refreshes icons and fonts.', '',

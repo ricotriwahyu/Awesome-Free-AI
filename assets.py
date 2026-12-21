@@ -11,6 +11,8 @@ assets.mkdir(parents=True, exist_ok=True)
 
 
 def icon(slug):
+    if (assets / f'{slug}.svg').exists():
+        return
     if not re.fullmatch('[a-z0-9-]+', slug):
         return
     try:

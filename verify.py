@@ -34,6 +34,12 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory='site
     page.locator('#saved').click()
     assert page.locator('article').count() == 1
     page.locator('#explore').click()
+    for mode in ('offline', 'bringModel', 'freeApi'):
+        page.locator(f'#quick button[value={mode}]').click()
+        assert page.locator('article').count() == sum(r[mode] for r in items) > 0
+    page.reload(wait_until='networkidle')
+    assert page.locator('article').count() == sum(r['freeApi'] for r in items)
+    page.locator('#explore').click()
     page.locator('#filters').click()
     page.locator('#options input').first.check()
     assert page.locator('article').count() == sum(r['card'] == 'No' for r in items)

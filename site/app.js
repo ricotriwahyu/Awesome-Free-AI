@@ -1,6 +1,14 @@
 'use strict';
 const $ = selector => document.querySelector(selector);
 const paths = {
+  Video: 'M3 5h12v14H3zM15 10l6-4v12l-6-4',
+  Music: 'M9 18V6l12-3v12M9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M21 15a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  Research: 'M3 5q4-2 9 1 5-3 9-1v14q-4-2-9 1-5-3-9-1zM12 6v14',
+  Translation: 'M3 6h12M9 3v3M5 9l6 7m2-10q-1 7-10 12M13 21l4-11 4 11m-6-4h4',
+  Agents: 'M12 3v4M3 7h18v13H3zM8 12v2m8-2v2M9 17h6',
+  'Vector stores': 'M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0',
+  Vision: 'M2 12q10-15 20 0-10 15-20 0M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  Evaluation: 'M3 3v18h18M8 16v-6m5 6V5m5 11v-4',
   brand: 'M10 3Q10 12 1 13Q10 14 10 23Q11 14 20 13Q11 12 10 3zM19 2v6m-3-3h6',
   Assistants: 'M4 4h16v13H9l-5 4zM8 9h8m-8 4h4',
   'Model APIs': 'M9 3H5v18h4M15 3h4v18h-4M9 12h6',
@@ -48,11 +56,23 @@ const sort = $('#order'), query = $('#query'), grid = $('#grid');
 const filters = {
   'No credit card': r => r.card === 'No',
   'Open source': r => r.model === 'Open source',
-  'Local tools': r => r.model === 'Open source',
-  'Hosted': r => r.model === 'Hosted',
+  'Hide one-time offers': r => !r.oneTime,
   'Link reachable': r => r.status >= 200 && r.status < 300,
   'Needs review': r => [404, 410].includes(r.status),
 };
+const access = {all:'All access', hosted:'Hosted', offline:'Offline after setup', freeApi:'Free API', bringModel:'Bring a model'};
+const requested = new URLSearchParams(location.search).get('filter');
+let mode = Object.hasOwn(access, requested) ? requested : 'all';
+function setMode(value) {
+  mode = value;
+  history.replaceState(null, '', location.pathname + (value === 'all' ? '' : '?filter=' + value));
+  render();
+}
+for (const [value, label] of Object.entries(access)) {
+  const b = el('button','',label); b.value = value;
+  b.onclick = () => setMode(value);
+  $('#quick').append(b);
+}
 for (const label of Object.keys(filters)) {
   const opt = el('label', '', label), box = el('input', '');
   box.type = 'checkbox'; box.value = label; box.onchange = render;
@@ -74,7 +94,12 @@ function details(r) {
   for (const [k,v] of Object.entries({'Free limit':r.limit, 'Card':r.card, 'Type':r.model, 'Reviewed':r.reviewed, 'Link check':`${status} ${r.checked || ''}`, 'Added':r.added})) {
     facts.append(el('dt', '', k), el('dd', '', v));
   }
-  $('#detail').replaceChildren(logo(r), title, el('p', '', r.description), facts, link);
+  const notes = [];
+  if (r.offline) notes.push('Works locally after downloading the required models or language files.');
+  if (r.bringModel) notes.push('Supply your own model or inference endpoint. Hosted providers may charge separately.');
+  if (r.freeApi) notes.push('Includes a free API allowance. Account and rate limits apply.');
+  if (r.oneTime) notes.push('These free credits do not renew.');
+  $('#detail').replaceChildren(logo(r), title, el('p', '', r.description), facts, ...notes.map(n => el('p','note',n)), link);
   $('dialog').showModal();
 }
 function card(r) {
@@ -92,7 +117,12 @@ function card(r) {
   const title = el('button', 'title', r.name), limit = el('div','limit', r.limit);
   title.insertAdjacentHTML('beforeend', icon('external')); title.onclick = () => details(r);
   limit.insertAdjacentHTML('afterbegin', icon('limit'));
-  article.append(top, title, el('p','',r.description), limit);
+  const tags = [r.model];
+  if (r.offline) tags.push('Offline');
+  if (r.bringModel) tags.push('Bring a model');
+  if (r.freeApi) tags.push('Free API');
+  if (r.oneTime) tags.push('One-time');
+  article.append(top, title, el('p','',r.description), limit, el('span','access',tags.join('  ·  ')));
   return article;
 }
 function render() {
@@ -103,7 +133,9 @@ function render() {
   $('#saved small').textContent = saved.size;
   $('#saved').classList.toggle('active', onlySaved);
   $('#explore').classList.toggle('active', !onlySaved);
-  const rows = data.items.filter(r => (!onlySaved || saved.has(r.name)) && active.every(fn => fn(r)) &&
+  for (const b of $('#quick').children) b.setAttribute('aria-pressed', b.value === mode);
+  const matchesMode = r => mode === 'all' || (mode === 'hosted' ? r.model === 'Hosted' : r[mode]);
+  const rows = data.items.filter(r => matchesMode(r) && (!onlySaved || saved.has(r.name)) && active.every(fn => fn(r)) &&
     terms.every(t => [r.name,r.category,r.description,r.limit,r.model].join(' ').toLowerCase().includes(t)));
   const cats = [...new Set(data.items.map(r => r.category))];
   const catsEl = $('#categories');
@@ -138,7 +170,7 @@ $('#filters').onclick = () => {
 function reset(showSaved) {
   onlySaved = showSaved; category = ''; query.value = ''; sort.selectedIndex = 0;
   document.querySelectorAll('#options input').forEach(box => box.checked = false);
-  render();
+  setMode('all');
 }
 $('#saved').onclick = () => reset(true);
 $('#explore').onclick = $('#reset').onclick = () => reset(false);
