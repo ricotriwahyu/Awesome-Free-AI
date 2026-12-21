@@ -53,16 +53,32 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory='site
     page.locator('.models-nav').click()
     page.wait_for_selector('.route')
     models = json.loads(Path('site/models.json').read_text(encoding='utf-8'))['models']
-    assert page.locator('.route').count() == len(models)
+    assert int(page.locator('#count').text_content()) == sum(m['tier'] == 'free' for m in models)
+    assert not page.locator('.route small:not(.free)').count()
+    page.locator('#more').click()
+    assert page.locator('.route').count() == 40
+    page.locator('#tiers button[value=monthly]').click()
+    assert int(page.locator('#count').text_content()) == sum(m['tier'] == 'monthly' for m in models)
+    page.locator('#providers button[value=zai-free]').click()
+    assert 'Custom Chat' in page.locator('#providerInfo').inner_text()
+    page.locator('#providers button[value=ollama-local]').click()
+    assert page.locator('#tiers button[value=local]').get_attribute('aria-pressed') == 'true'
+    assert page.locator('.route a').first.text_content() == 'Install ↗'
+    page.locator('#tiers button[value=free]').click()
     page.context.grant_permissions(['clipboard-read', 'clipboard-write'])
-    page.locator('#provider').select_option('groq')
+    page.locator('#providers button[value=groq]').click()
     page.locator('#find').fill('gpt-oss-120b')
     assert page.locator('.route').count() == 1
     for i, expected in enumerate(['openai/gpt-oss-120b', 'groq/openai/gpt-oss-120b']):
-        page.locator('.route button').nth(i).click()
+        page.locator('.route .actions button').nth(i).click()
         assert page.evaluate('navigator.clipboard.readText()') == expected
-    page.locator('#providers article').first.locator('button').first.click()
+    page.reload(wait_until='networkidle')
+    assert page.locator('.route code').first.inner_text() == 'groq/openai/gpt-oss-120b'
+    page.locator('#providers button[value=openrouter]').click()
     assert page.locator('.route').count() == sum(m['provider'] == 'openrouter' for m in models)
+    page.locator('#providers button[value=cloudflare-ai]').click()
+    page.locator('#feature').select_option('vision')
+    assert page.locator('.route').count() == sum(m['provider'] == 'cloudflare-ai' and bool(m.get('vision')) for m in models)
     for width in (320, 390, 768, 1280):
         page.set_viewport_size({'width': width, 'height': 844})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width

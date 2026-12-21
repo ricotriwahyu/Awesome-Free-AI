@@ -31,6 +31,79 @@
       "docs": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
       "limit": "10,000 neurons/day shared by the Workers AI account. Cost per token varies by model.",
       "note": "Use a Workers AI token and your Cloudflare account ID. Replace {accountId} when using the base URL directly."
+    },
+    "kilo-gateway": {
+      "name": "Kilo Gateway",
+      "prefix": "kgw",
+      "key": "https://app.kilo.ai/profile",
+      "base": "https://ai-gateway.kilo.ai/api/v1",
+      "docs": "https://kilo.ai/docs/gateway/authentication",
+      "limit": "Free routes only. Capacity varies. Some providers may use prompts for training.",
+      "note": "Open Personal access tokens in your Kilo profile and create a token with inference access. Choose Kilo Gateway in 9Router. The native connector uses its own endpoint."
+    },
+    "nvidia": {
+      "name": "NVIDIA NIM",
+      "key": "https://build.nvidia.com/settings/api-keys",
+      "base": "https://integrate.api.nvidia.com/v1",
+      "docs": "https://build.nvidia.com/explore/discover",
+      "limit": "Free serverless endpoints for development. Capacity and availability vary by model.",
+      "note": "Select a model with Free Endpoint Available in the NVIDIA catalog. Partner endpoints and production deployments have different terms."
+    },
+    "zai-free": {
+      "name": "Z.AI Flash",
+      "custom": true,
+      "key": "https://z.ai/manage-apikey/apikey-list",
+      "base": "https://api.z.ai/api/paas/v4",
+      "docs": "https://docs.z.ai/guides/overview/pricing",
+      "limit": "Zero-price Flash models only. FlashX and newer Flash variants can be paid.",
+      "note": "Use a standard Z.AI platform key with a custom OpenAI-compatible Chat provider, not the GLM Coding subscription connector."
+    },
+    "vercel-ai-gateway": {
+      "name": "Vercel AI Gateway",
+      "prefix": "vercel",
+      "tier": "monthly",
+      "key": "https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys&title=AI+Gateway+API+Keys",
+      "base": "https://ai-gateway.vercel.sh/v1",
+      "docs": "https://vercel.com/docs/ai-gateway/pricing",
+      "limit": "$5/month shared across eligible models. Metered routes consume this balance.",
+      "note": "Use the AI Gateway key for your team. Only chat entries explicitly marked eligible for the free tier are shown. Some free routes have contributor terms."
+    },
+    "cohere-chat": {
+      "name": "Cohere",
+      "tier": "evaluation",
+      "custom": true,
+      "key": "https://dashboard.cohere.com/api-keys",
+      "base": "https://api.cohere.ai/compatibility/v1",
+      "docs": "https://docs.cohere.com/docs/rate-limits",
+      "limit": "Trial keys: 1,000 calls/month across endpoints. Chat limited to 20 requests/minute.",
+      "note": "Use an evaluation-only trial key. Set up the documented OpenAI compatibility URL as a custom Chat connection; this differs from the built-in Cohere URL."
+    },
+    "cerebras": {
+      "name": "Cerebras",
+      "tier": "trial",
+      "key": "https://cloud.cerebras.ai/platform",
+      "base": "https://api.cerebras.ai/v1",
+      "docs": "https://inference-docs.cerebras.ai/support/rate-limits",
+      "limit": "$5 one-time trial for eligible new accounts. Verified payment method required. Expires after 30 days.",
+      "note": "This is not a monthly free plan. Check your trial balance and available shared inference models before sending requests."
+    },
+    "siliconflow": {
+      "name": "SiliconFlow",
+      "tier": "trial",
+      "key": "https://cloud.siliconflow.com/account/ak",
+      "base": "https://api.siliconflow.com/v1",
+      "docs": "https://www.siliconflow.com/pricing",
+      "limit": "$1 introductory credit. Model usage is metered and the allowance does not renew.",
+      "note": "Use the international platform. The listed DeepSeek example is from the provider quickstart; confirm remaining credit in the console."
+    },
+    "ollama-local": {
+      "name": "Ollama Local",
+      "tier": "local",
+      "key": null,
+      "base": "http://localhost:11434/v1",
+      "docs": "https://docs.ollama.com/api/openai-compatibility",
+      "limit": "No cloud API key or provider quota. Uses your own RAM, storage and compute.",
+      "note": "Install Ollama and pull the exact model tag on the machine running 9Router. The native connector uses the local Ollama API. Model licenses vary."
     }
   },
   "models": [
@@ -38,6 +111,7 @@
       "provider": "openrouter",
       "id": "openrouter/free",
       "route": "openrouter/openrouter/free",
+      "tier": "free",
       "context": 200000,
       "tools": true,
       "vision": true
@@ -46,6 +120,7 @@
       "provider": "openrouter",
       "id": "google/gemma-4-26b-a4b-it:free",
       "route": "openrouter/google/gemma-4-26b-a4b-it:free",
+      "tier": "free",
       "context": 262144,
       "tools": true,
       "vision": true
@@ -54,6 +129,7 @@
       "provider": "openrouter",
       "id": "google/gemma-4-31b-it:free",
       "route": "openrouter/google/gemma-4-31b-it:free",
+      "tier": "free",
       "context": 262144,
       "tools": true,
       "vision": true
@@ -62,6 +138,7 @@
       "provider": "openrouter",
       "id": "liquid/lfm-3-1.7b:free",
       "route": "openrouter/liquid/lfm-3-1.7b:free",
+      "tier": "free",
       "context": 262144,
       "tools": true,
       "vision": false
@@ -70,6 +147,7 @@
       "provider": "openrouter",
       "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
       "route": "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "tier": "free",
       "context": 256000,
       "tools": true,
       "vision": true
@@ -78,6 +156,7 @@
       "provider": "openrouter",
       "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "route": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tier": "free",
       "context": 1000000,
       "tools": true,
       "vision": false
@@ -86,6 +165,7 @@
       "provider": "openrouter",
       "id": "nvidia/nemotron-3.5-lightning:free",
       "route": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "tier": "free",
       "context": 1000000,
       "tools": true,
       "vision": false
@@ -94,6 +174,7 @@
       "provider": "openrouter",
       "id": "nvidia/nemotron-3.5-super-vl:free",
       "route": "openrouter/nvidia/nemotron-3.5-super-vl:free",
+      "tier": "free",
       "context": 1000000,
       "tools": true,
       "vision": true
@@ -102,6 +183,7 @@
       "provider": "openrouter",
       "id": "prime-intellect/intellect-4:free",
       "route": "openrouter/prime-intellect/intellect-4:free",
+      "tier": "free",
       "context": 1048576,
       "tools": true,
       "vision": false
@@ -110,6 +192,7 @@
       "provider": "openrouter",
       "id": "recursive/flint-v1.1:free",
       "route": "openrouter/recursive/flint-v1.1:free",
+      "tier": "free",
       "context": 262144,
       "tools": true,
       "vision": false
@@ -118,6 +201,7 @@
       "provider": "openrouter",
       "id": "scaledown/toolcall-fast:free",
       "route": "openrouter/scaledown/toolcall-fast:free",
+      "tier": "free",
       "context": 100000,
       "tools": true,
       "vision": false
@@ -126,6 +210,7 @@
       "provider": "openrouter",
       "id": "scaledown/toolcall:free",
       "route": "openrouter/scaledown/toolcall:free",
+      "tier": "free",
       "context": 1000000,
       "tools": true,
       "vision": false
@@ -134,6 +219,7 @@
       "provider": "openrouter",
       "id": "z-ai/glm-5.3:free",
       "route": "openrouter/z-ai/glm-5.3:free",
+      "tier": "free",
       "context": 1048576,
       "tools": true,
       "vision": false
@@ -142,6 +228,7 @@
       "provider": "openrouter",
       "id": "~recursive/flint-latest:free",
       "route": "openrouter/~recursive/flint-latest:free",
+      "tier": "free",
       "context": 262144,
       "tools": true,
       "vision": false
@@ -150,51 +237,1693 @@
       "provider": "openrouter",
       "id": "~z-ai/glm-latest:free",
       "route": "openrouter/~z-ai/glm-latest:free",
+      "tier": "free",
       "context": 1048576,
       "tools": true,
       "vision": false
     },
     {
+      "provider": "kilo-gateway",
+      "id": "kilo-auto/free",
+      "route": "kgw/kilo-auto/free",
+      "tier": "free",
+      "context": 256000,
+      "tools": true,
+      "vision": false
+    },
+    {
+      "provider": "kilo-gateway",
+      "id": "openrouter/free",
+      "route": "kgw/openrouter/free",
+      "tier": "free",
+      "context": 200000,
+      "tools": true,
+      "vision": true
+    },
+    {
+      "provider": "kilo-gateway",
+      "id": "liquid/lfm-3-1.7b:free",
+      "route": "kgw/liquid/lfm-3-1.7b:free",
+      "tier": "free",
+      "context": 262144,
+      "tools": true,
+      "vision": false
+    },
+    {
+      "provider": "kilo-gateway",
+      "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "route": "kgw/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "tier": "free",
+      "context": 256000,
+      "tools": true,
+      "vision": true
+    },
+    {
+      "provider": "kilo-gateway",
+      "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "route": "kgw/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tier": "free",
+      "context": 1000000,
+      "tools": true,
+      "vision": false
+    },
+    {
+      "provider": "kilo-gateway",
+      "id": "nvidia/nemotron-3.5-lightning:free",
+      "route": "kgw/nvidia/nemotron-3.5-lightning:free",
+      "tier": "free",
+      "context": 1000000,
+      "tools": true,
+      "vision": false
+    },
+    {
+      "provider": "kilo-gateway",
+      "id": "nvidia/nemotron-3.5-super-vl:free",
+      "route": "kgw/nvidia/nemotron-3.5-super-vl:free",
+      "tier": "free",
+      "context": 1000000,
+      "tools": true,
+      "vision": true
+    },
+    {
+      "provider": "kilo-gateway",
+      "id": "prime-intellect/intellect-4:free",
+      "route": "kgw/prime-intellect/intellect-4:free",
+      "tier": "free",
+      "context": 1048576,
+      "tools": true,
+      "vision": false
+    },
+    {
+      "provider": "kilo-gateway",
+      "id": "recursive/flint-v1.1:free",
+      "route": "kgw/recursive/flint-v1.1:free",
+      "tier": "free",
+      "context": 262144,
+      "tools": true,
+      "vision": false
+    },
+    {
+      "provider": "kilo-gateway",
+      "id": "reflection/beam-contributor",
+      "route": "kgw/reflection/beam-contributor",
+      "tier": "free",
+      "context": 1048576,
+      "tools": true,
+      "vision": false
+    },
+    {
+      "provider": "kilo-gateway",
+      "id": "scaledown/toolcall-fast:free",
+      "route": "kgw/scaledown/toolcall-fast:free",
+      "tier": "free",
+      "context": 100000,
+      "tools": true,
+      "vision": false
+    },
+    {
+      "provider": "kilo-gateway",
+      "id": "scaledown/toolcall:free",
+      "route": "kgw/scaledown/toolcall:free",
+      "tier": "free",
+      "context": 1000000,
+      "tools": true,
+      "vision": false
+    },
+    {
+      "provider": "kilo-gateway",
+      "id": "stealth/glyph-cluster",
+      "route": "kgw/stealth/glyph-cluster",
+      "tier": "free",
+      "context": 256000,
+      "tools": true,
+      "vision": false
+    },
+    {
+      "provider": "kilo-gateway",
+      "id": "upstage/solar-mini-4-5-free",
+      "route": "kgw/upstage/solar-mini-4-5-free",
+      "tier": "free",
+      "context": 524288,
+      "tools": true,
+      "vision": false
+    },
+    {
+      "provider": "kilo-gateway",
+      "id": "~recursive/flint-latest:free",
+      "route": "kgw/~recursive/flint-latest:free",
+      "tier": "free",
+      "context": 262144,
+      "tools": true,
+      "vision": false
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "nvidia/nemotron-3.5-lightning-free",
+      "route": "vercel/nvidia/nemotron-3.5-lightning-free",
+      "tier": "free",
+      "tools": true,
+      "vision": false,
+      "context": 1000000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "recursive/flint-v1.1",
+      "route": "vercel/recursive/flint-v1.1",
+      "tier": "free",
+      "tools": true,
+      "vision": false,
+      "context": 262144
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "reflection/beam-contributor",
+      "route": "vercel/reflection/beam-contributor",
+      "tier": "free",
+      "tools": true,
+      "vision": false,
+      "context": 1048576
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "scaledown/toolcall",
+      "route": "vercel/scaledown/toolcall",
+      "tier": "free",
+      "tools": true,
+      "vision": false,
+      "context": 1000000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "alibaba/qwen-3-14b",
+      "route": "vercel/alibaba/qwen-3-14b",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 40960
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "alibaba/qwen-3-30b",
+      "route": "vercel/alibaba/qwen-3-30b",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 40960
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "alibaba/qwen-3-32b",
+      "route": "vercel/alibaba/qwen-3-32b",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 128000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "alibaba/qwen3-coder-30b-a3b",
+      "route": "vercel/alibaba/qwen3-coder-30b-a3b",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 262144
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "alibaba/qwen3-coder-next",
+      "route": "vercel/alibaba/qwen3-coder-next",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 256000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "alibaba/qwen3-next-80b-a3b-instruct",
+      "route": "vercel/alibaba/qwen3-next-80b-a3b-instruct",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 262144
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "alibaba/qwen3-vl-235b-a22b-instruct",
+      "route": "vercel/alibaba/qwen3-vl-235b-a22b-instruct",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 262144
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "alibaba/qwen3-vl-instruct",
+      "route": "vercel/alibaba/qwen3-vl-instruct",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 262144
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "alibaba/qwen3.5-flash",
+      "route": "vercel/alibaba/qwen3.5-flash",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 1000000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "alibaba/qwen3.5-plus",
+      "route": "vercel/alibaba/qwen3.5-plus",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 1000000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "alibaba/qwen3.6-27b",
+      "route": "vercel/alibaba/qwen3.6-27b",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 256000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "alibaba/qwen3.6-35b-a3b",
+      "route": "vercel/alibaba/qwen3.6-35b-a3b",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 262144
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "alibaba/qwen3.6-plus",
+      "route": "vercel/alibaba/qwen3.6-plus",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 1000000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "alibaba/qwen3.7-flash",
+      "route": "vercel/alibaba/qwen3.7-flash",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 991000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "alibaba/qwen3.8-omni-flash",
+      "route": "vercel/alibaba/qwen3.8-omni-flash",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 1000000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "alibaba/qwen4-35b-a3b",
+      "route": "vercel/alibaba/qwen4-35b-a3b",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 1048576
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "amazon/ergo-1.0",
+      "route": "vercel/amazon/ergo-1.0",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 1048576
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "amazon/nova-2-lite",
+      "route": "vercel/amazon/nova-2-lite",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 1000000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "amazon/nova-lite",
+      "route": "vercel/amazon/nova-lite",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 300000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "amazon/nova-micro",
+      "route": "vercel/amazon/nova-micro",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 128000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "amazon/nova-pro",
+      "route": "vercel/amazon/nova-pro",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 300000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "bytedance/seed-2.1-turbo",
+      "route": "vercel/bytedance/seed-2.1-turbo",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 262144
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "callstack/apex",
+      "route": "vercel/callstack/apex",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 262144
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "cohere/command-a",
+      "route": "vercel/cohere/command-a",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 256000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "deepseek/deepseek-r1",
+      "route": "vercel/deepseek/deepseek-r1",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 128000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "deepseek/deepseek-v3.1",
+      "route": "vercel/deepseek/deepseek-v3.1",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 163840
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "deepseek/deepseek-v3.2-thinking",
+      "route": "vercel/deepseek/deepseek-v3.2-thinking",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 163842
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "elorian/glimpse",
+      "route": "vercel/elorian/glimpse",
+      "tier": "monthly",
+      "tools": false,
+      "vision": true,
+      "context": 220000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "google/gemini-2.5-flash",
+      "route": "vercel/google/gemini-2.5-flash",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 1000000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "google/gemini-2.5-flash-lite",
+      "route": "vercel/google/gemini-2.5-flash-lite",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 1048576
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "google/gemma-4-26b-a4b-it",
+      "route": "vercel/google/gemma-4-26b-a4b-it",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 262144
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "inception/mercury-3",
+      "route": "vercel/inception/mercury-3",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 1000000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "inclusionai/ling-3.0-flash",
+      "route": "vercel/inclusionai/ling-3.0-flash",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 256000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "inclusionai/ling-3.0-flash-fin",
+      "route": "vercel/inclusionai/ling-3.0-flash-fin",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 256000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "inclusionai/ling-3.0-flash-sante",
+      "route": "vercel/inclusionai/ling-3.0-flash-sante",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 256000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "inclusionai/ling-3.0-flash-vl",
+      "route": "vercel/inclusionai/ling-3.0-flash-vl",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 256000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "inclusionai/ling-3.1-flash",
+      "route": "vercel/inclusionai/ling-3.1-flash",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 262144
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "inclusionai/ling-3.1-flash-1019",
+      "route": "vercel/inclusionai/ling-3.1-flash-1019",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 1000000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "inference-net/schematron-v2-small",
+      "route": "vercel/inference-net/schematron-v2-small",
+      "tier": "monthly",
+      "tools": false,
+      "vision": false,
+      "context": 128000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "inference-net/schematron-v2-turbo",
+      "route": "vercel/inference-net/schematron-v2-turbo",
+      "tier": "monthly",
+      "tools": false,
+      "vision": false,
+      "context": 128000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "interfaze/interfaze-beta",
+      "route": "vercel/interfaze/interfaze-beta",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 1000000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "liquid/lfm2.5-24b-a2b",
+      "route": "vercel/liquid/lfm2.5-24b-a2b",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 128000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "meituan/longcat-2.5",
+      "route": "vercel/meituan/longcat-2.5",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 1048576
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "meta/llama-3.1-70b",
+      "route": "vercel/meta/llama-3.1-70b",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 128000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "meta/llama-3.1-8b",
+      "route": "vercel/meta/llama-3.1-8b",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 128000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "meta/llama-3.3-70b",
+      "route": "vercel/meta/llama-3.3-70b",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 128000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "meta/llama-4-maverick",
+      "route": "vercel/meta/llama-4-maverick",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 128000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "meta/llama-4-scout",
+      "route": "vercel/meta/llama-4-scout",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 131072
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "meta/llama-guard-4-12b",
+      "route": "vercel/meta/llama-guard-4-12b",
+      "tier": "monthly",
+      "tools": false,
+      "vision": true,
+      "context": 163840
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "meta/muse-ember",
+      "route": "vercel/meta/muse-ember",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 1048576
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "meta/muse-glimmer-1.5",
+      "route": "vercel/meta/muse-glimmer-1.5",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 1048576
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "meta/muse-spark-open",
+      "route": "vercel/meta/muse-spark-open",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 1048576
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "minimax/minimax-m2.1",
+      "route": "vercel/minimax/minimax-m2.1",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 204800
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "minimax/minimax-m2.5",
+      "route": "vercel/minimax/minimax-m2.5",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 1000000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "minimax/minimax-m3.1-flash",
+      "route": "vercel/minimax/minimax-m3.1-flash",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 1048576
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "mistral/codestral",
+      "route": "vercel/mistral/codestral",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 128000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "mistral/ministral-14b",
+      "route": "vercel/mistral/ministral-14b",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 262144
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "mistral/ministral-3b",
+      "route": "vercel/mistral/ministral-3b",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 131072
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "mistral/ministral-8b",
+      "route": "vercel/mistral/ministral-8b",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 262144
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "mistral/mistral-5-nano",
+      "route": "vercel/mistral/mistral-5-nano",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 1048576
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "mistral/mistral-large-3",
+      "route": "vercel/mistral/mistral-large-3",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 262144
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "mistral/mistral-medium-3.5",
+      "route": "vercel/mistral/mistral-medium-3.5",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 262144
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "mistral/mistral-nemo",
+      "route": "vercel/mistral/mistral-nemo",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 131072
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "mistral/mistral-small",
+      "route": "vercel/mistral/mistral-small",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 262144
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "mixedbread/toast-1",
+      "route": "vercel/mixedbread/toast-1",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 131000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "moonshotai/kimi-k2.7-code",
+      "route": "vercel/moonshotai/kimi-k2.7-code",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 256000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "morph/morph-v3-fast",
+      "route": "vercel/morph/morph-v3-fast",
+      "tier": "monthly",
+      "tools": false,
+      "vision": false,
+      "context": 81920
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "morph/morph-v3-large",
+      "route": "vercel/morph/morph-v3-large",
+      "tier": "monthly",
+      "tools": false,
+      "vision": false,
+      "context": 81920
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "nvidia/nemotron-3-super-120b-a12b",
+      "route": "vercel/nvidia/nemotron-3-super-120b-a12b",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 256000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "route": "vercel/nvidia/nemotron-3-ultra-550b-a55b",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 1000000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "nvidia/nemotron-3.5-super-vl",
+      "route": "vercel/nvidia/nemotron-3.5-super-vl",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 1048576
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "nvidia/nemotron-nano-12b-v2-vl",
+      "route": "vercel/nvidia/nemotron-nano-12b-v2-vl",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 131072
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "nvidia/nemotron-nano-9b-v2",
+      "route": "vercel/nvidia/nemotron-nano-9b-v2",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 131072
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "openai/gpt-4.1",
+      "route": "vercel/openai/gpt-4.1",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 1047576
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "openai/gpt-4.1-fast",
+      "route": "vercel/openai/gpt-4.1-fast",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 1047576
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "openai/gpt-4.1-mini",
+      "route": "vercel/openai/gpt-4.1-mini",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 1047576
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "openai/gpt-4.1-mini-fast",
+      "route": "vercel/openai/gpt-4.1-mini-fast",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 1047576
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "openai/gpt-4.1-nano",
+      "route": "vercel/openai/gpt-4.1-nano",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 1047576
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "openai/gpt-4o",
+      "route": "vercel/openai/gpt-4o",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 128000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "openai/gpt-4o-fast",
+      "route": "vercel/openai/gpt-4o-fast",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 128000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "openai/gpt-4o-mini",
+      "route": "vercel/openai/gpt-4o-mini",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 128000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "openai/gpt-4o-mini-fast",
+      "route": "vercel/openai/gpt-4o-mini-fast",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 128000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "openai/gpt-5",
+      "route": "vercel/openai/gpt-5",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 400000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "openai/gpt-5-codex",
+      "route": "vercel/openai/gpt-5-codex",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 400000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "openai/gpt-5-mini",
+      "route": "vercel/openai/gpt-5-mini",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 400000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "openai/gpt-5-nano",
+      "route": "vercel/openai/gpt-5-nano",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 400000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "openai/gpt-5.1-codex",
+      "route": "vercel/openai/gpt-5.1-codex",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 400000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "openai/gpt-5.1-codex-max",
+      "route": "vercel/openai/gpt-5.1-codex-max",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 400000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "openai/gpt-5.1-codex-mini",
+      "route": "vercel/openai/gpt-5.1-codex-mini",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 400000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "openai/gpt-5.1-thinking",
+      "route": "vercel/openai/gpt-5.1-thinking",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 400000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "openai/gpt-5.1-thinking-fast",
+      "route": "vercel/openai/gpt-5.1-thinking-fast",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 400000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "openai/gpt-5.2",
+      "route": "vercel/openai/gpt-5.2",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 400000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "openai/gpt-5.2-fast",
+      "route": "vercel/openai/gpt-5.2-fast",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 400000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "openai/gpt-5.4-nano",
+      "route": "vercel/openai/gpt-5.4-nano",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 400000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "openai/gpt-oss-120b",
+      "route": "vercel/openai/gpt-oss-120b",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 131072
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "openai/gpt-oss-20b",
+      "route": "vercel/openai/gpt-oss-20b",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 131072
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "openai/gpt-oss-safeguard-120b",
+      "route": "vercel/openai/gpt-oss-safeguard-120b",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 128000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "openai/gpt-oss-safeguard-20b",
+      "route": "vercel/openai/gpt-oss-safeguard-20b",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 131072
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "openai/o3-mini",
+      "route": "vercel/openai/o3-mini",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 200000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "paperinstruments/ultramarine-1-flash",
+      "route": "vercel/paperinstruments/ultramarine-1-flash",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 1048576
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "perplexity/sonar",
+      "route": "vercel/perplexity/sonar",
+      "tier": "monthly",
+      "tools": false,
+      "vision": true,
+      "context": 127000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "quiverai/arrow-2",
+      "route": "vercel/quiverai/arrow-2",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 131072
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "quiverai/arrow-2-telos",
+      "route": "vercel/quiverai/arrow-2-telos",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 131072
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "quiverai/arrow-2.5",
+      "route": "vercel/quiverai/arrow-2.5",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 131072
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "quiverai/arrow-2.5-telos",
+      "route": "vercel/quiverai/arrow-2.5-telos",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 131072
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "scaledown/scaledown-summarize-1",
+      "route": "vercel/scaledown/scaledown-summarize-1",
+      "tier": "monthly",
+      "tools": false,
+      "vision": false,
+      "context": 1000000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "stepfun/step-3.7-flash",
+      "route": "vercel/stepfun/step-3.7-flash",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 256000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "tencent/hy-mt2-lite",
+      "route": "vercel/tencent/hy-mt2-lite",
+      "tier": "monthly",
+      "tools": false,
+      "vision": false,
+      "context": 8000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "tencent/hy-mt2-plus",
+      "route": "vercel/tencent/hy-mt2-plus",
+      "tier": "monthly",
+      "tools": false,
+      "vision": false,
+      "context": 8000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "tencent/hy-mt2-pro",
+      "route": "vercel/tencent/hy-mt2-pro",
+      "tier": "monthly",
+      "tools": false,
+      "vision": false,
+      "context": 8000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "tencent/hy3",
+      "route": "vercel/tencent/hy3",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 262144
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "tencent/hy4-flash",
+      "route": "vercel/tencent/hy4-flash",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 1024000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "thinkingmachines/inkling-2-mini",
+      "route": "vercel/thinkingmachines/inkling-2-mini",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 1048576
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "thinkingmachines/inkling-2-small",
+      "route": "vercel/thinkingmachines/inkling-2-small",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 1048576
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "xiaomi/mimo-v2.6-flash",
+      "route": "vercel/xiaomi/mimo-v2.6-flash",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 1048576
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "zai/glm-4.5",
+      "route": "vercel/zai/glm-4.5",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 128000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "zai/glm-4.5-air",
+      "route": "vercel/zai/glm-4.5-air",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 128000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "zai/glm-4.5v",
+      "route": "vercel/zai/glm-4.5v",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 66000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "zai/glm-4.6",
+      "route": "vercel/zai/glm-4.6",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 204800
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "zai/glm-4.7",
+      "route": "vercel/zai/glm-4.7",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 204800
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "zai/glm-4.7-flash",
+      "route": "vercel/zai/glm-4.7-flash",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 200000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "zai/glm-4.7-flashx",
+      "route": "vercel/zai/glm-4.7-flashx",
+      "tier": "monthly",
+      "tools": true,
+      "vision": false,
+      "context": 200000
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "zai/glm-5v-turbo",
+      "route": "vercel/zai/glm-5v-turbo",
+      "tier": "monthly",
+      "tools": true,
+      "vision": true,
+      "context": 200000
+    },
+    {
       "provider": "groq",
       "id": "openai/gpt-oss-120b",
-      "route": "groq/openai/gpt-oss-120b"
+      "route": "groq/openai/gpt-oss-120b",
+      "tier": "free"
     },
     {
       "provider": "groq",
       "id": "openai/gpt-oss-20b",
-      "route": "groq/openai/gpt-oss-20b"
+      "route": "groq/openai/gpt-oss-20b",
+      "tier": "free"
     },
     {
       "provider": "groq",
       "id": "qwen/qwen3.8-27b",
-      "route": "groq/qwen/qwen3.8-27b"
+      "route": "groq/qwen/qwen3.8-27b",
+      "tier": "free"
     },
     {
       "provider": "gemini",
       "id": "gemini-4-hydrogen",
-      "route": "gemini/gemini-4-hydrogen"
+      "route": "gemini/gemini-4-hydrogen",
+      "tier": "free"
     },
     {
       "provider": "gemini",
       "id": "gemini-3.8-flash",
-      "route": "gemini/gemini-3.8-flash"
+      "route": "gemini/gemini-3.8-flash",
+      "tier": "free"
     },
     {
       "provider": "gemini",
       "id": "gemini-3.6-flash",
-      "route": "gemini/gemini-3.6-flash"
+      "route": "gemini/gemini-3.6-flash",
+      "tier": "free"
     },
     {
       "provider": "cloudflare-ai",
       "id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-      "route": "cloudflare-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+      "route": "cloudflare-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "tier": "free",
+      "tools": true,
+      "vision": false
     },
     {
       "provider": "cloudflare-ai",
       "id": "@cf/mistralai/mistral-small-3.1-24b-instruct",
-      "route": "cloudflare-ai/@cf/mistralai/mistral-small-3.1-24b-instruct"
+      "route": "cloudflare-ai/@cf/mistralai/mistral-small-3.1-24b-instruct",
+      "tier": "free",
+      "tools": true,
+      "vision": false
+    },
+    {
+      "provider": "cloudflare-ai",
+      "id": "@cf/meta/llama-3.2-11b-vision-instruct",
+      "route": "cloudflare-ai/@cf/meta/llama-3.2-11b-vision-instruct",
+      "tier": "free",
+      "tools": false,
+      "vision": true
+    },
+    {
+      "provider": "cloudflare-ai",
+      "id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+      "route": "cloudflare-ai/@cf/meta/llama-4-scout-17b-16e-instruct",
+      "tier": "free",
+      "tools": true,
+      "vision": true
+    },
+    {
+      "provider": "cloudflare-ai",
+      "id": "@cf/qwen/qwen2.5-coder-32b-instruct",
+      "route": "cloudflare-ai/@cf/qwen/qwen2.5-coder-32b-instruct",
+      "tier": "free",
+      "tools": false,
+      "vision": false
+    },
+    {
+      "provider": "cloudflare-ai",
+      "id": "@cf/qwen/qwen3.8-27b",
+      "route": "cloudflare-ai/@cf/qwen/qwen3.8-27b",
+      "tier": "free",
+      "tools": true,
+      "vision": true
+    },
+    {
+      "provider": "cloudflare-ai",
+      "id": "@cf/aisingapore/gemma-sea-lion-v4-27b-it",
+      "route": "cloudflare-ai/@cf/aisingapore/gemma-sea-lion-v4-27b-it",
+      "tier": "free",
+      "tools": false,
+      "vision": false
+    },
+    {
+      "provider": "cloudflare-ai",
+      "id": "@cf/ibm-granite/granite-4.0-h-micro",
+      "route": "cloudflare-ai/@cf/ibm-granite/granite-4.0-h-micro",
+      "tier": "free",
+      "tools": true,
+      "vision": false
+    },
+    {
+      "provider": "cloudflare-ai",
+      "id": "@cf/zai-org/glm-4.7-flash",
+      "route": "cloudflare-ai/@cf/zai-org/glm-4.7-flash",
+      "tier": "free",
+      "tools": true,
+      "vision": false
+    },
+    {
+      "provider": "cloudflare-ai",
+      "id": "@cf/google/gemma-4-26b-a4b-it",
+      "route": "cloudflare-ai/@cf/google/gemma-4-26b-a4b-it",
+      "tier": "free",
+      "tools": true,
+      "vision": true
+    },
+    {
+      "provider": "nvidia",
+      "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "route": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "tier": "free"
+    },
+    {
+      "provider": "nvidia",
+      "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "route": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "tier": "free"
+    },
+    {
+      "provider": "nvidia",
+      "id": "nvidia/nemotron-3-ultra-550b-a55b",
+      "route": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "tier": "free"
+    },
+    {
+      "provider": "nvidia",
+      "id": "nvidia/nemotron-3.5-bolt-e4b",
+      "route": "nvidia/nvidia/nemotron-3.5-bolt-e4b",
+      "tier": "free"
+    },
+    {
+      "provider": "nvidia",
+      "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "route": "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "tier": "free"
+    },
+    {
+      "provider": "nvidia",
+      "id": "poolside/laguna-xs-2.1",
+      "route": "nvidia/poolside/laguna-xs-2.1",
+      "tier": "free"
+    },
+    {
+      "provider": "nvidia",
+      "id": "thinkingmachines/inkling-2-mini",
+      "route": "nvidia/thinkingmachines/inkling-2-mini",
+      "tier": "free"
+    },
+    {
+      "provider": "nvidia",
+      "id": "thinkingmachines/inkling-2-small",
+      "route": "nvidia/thinkingmachines/inkling-2-small",
+      "tier": "free"
+    },
+    {
+      "provider": "nvidia",
+      "id": "minimaxai/minimax-m3.1-flash",
+      "route": "nvidia/minimaxai/minimax-m3.1-flash",
+      "tier": "free"
+    },
+    {
+      "provider": "nvidia",
+      "id": "stepfun-ai/step-5-preview",
+      "route": "nvidia/stepfun-ai/step-5-preview",
+      "tier": "free"
+    },
+    {
+      "provider": "zai-free",
+      "id": "glm-4.7-flash",
+      "route": "zai-free/glm-4.7-flash",
+      "tier": "free"
+    },
+    {
+      "provider": "zai-free",
+      "id": "glm-4.5-flash",
+      "route": "zai-free/glm-4.5-flash",
+      "tier": "free"
+    },
+    {
+      "provider": "zai-free",
+      "id": "glm-4.6v-flash",
+      "route": "zai-free/glm-4.6v-flash",
+      "tier": "free"
+    },
+    {
+      "provider": "cohere-chat",
+      "id": "command-a-plus-05-2026",
+      "route": "cohere-chat/command-a-plus-05-2026",
+      "tier": "evaluation"
+    },
+    {
+      "provider": "cohere-chat",
+      "id": "command-a-03-2025",
+      "route": "cohere-chat/command-a-03-2025",
+      "tier": "evaluation"
+    },
+    {
+      "provider": "cohere-chat",
+      "id": "command-a-reasoning-08-2025",
+      "route": "cohere-chat/command-a-reasoning-08-2025",
+      "tier": "evaluation"
+    },
+    {
+      "provider": "cohere-chat",
+      "id": "command-a-vision-07-2025",
+      "route": "cohere-chat/command-a-vision-07-2025",
+      "tier": "evaluation"
+    },
+    {
+      "provider": "cohere-chat",
+      "id": "command-a-translate-08-2025",
+      "route": "cohere-chat/command-a-translate-08-2025",
+      "tier": "evaluation"
+    },
+    {
+      "provider": "cohere-chat",
+      "id": "command-r-08-2024",
+      "route": "cohere-chat/command-r-08-2024",
+      "tier": "evaluation"
+    },
+    {
+      "provider": "cohere-chat",
+      "id": "command-r-plus-08-2024",
+      "route": "cohere-chat/command-r-plus-08-2024",
+      "tier": "evaluation"
+    },
+    {
+      "provider": "cohere-chat",
+      "id": "command-r7b-12-2024",
+      "route": "cohere-chat/command-r7b-12-2024",
+      "tier": "evaluation"
+    },
+    {
+      "provider": "cerebras",
+      "id": "gpt-oss-120b",
+      "route": "cerebras/gpt-oss-120b",
+      "tier": "trial"
+    },
+    {
+      "provider": "cerebras",
+      "id": "qwen-3.8-27b",
+      "route": "cerebras/qwen-3.8-27b",
+      "tier": "trial"
+    },
+    {
+      "provider": "cerebras",
+      "id": "inkling-2-small",
+      "route": "cerebras/inkling-2-small",
+      "tier": "trial"
+    },
+    {
+      "provider": "siliconflow",
+      "id": "deepseek-ai/DeepSeek-R1",
+      "route": "siliconflow/deepseek-ai/DeepSeek-R1",
+      "tier": "trial"
+    },
+    {
+      "provider": "ollama-local",
+      "id": "qwen3:0.6b",
+      "route": "ollama-local/qwen3:0.6b",
+      "tier": "local"
+    },
+    {
+      "provider": "ollama-local",
+      "id": "qwen3:1.7b",
+      "route": "ollama-local/qwen3:1.7b",
+      "tier": "local"
+    },
+    {
+      "provider": "ollama-local",
+      "id": "qwen3:4b",
+      "route": "ollama-local/qwen3:4b",
+      "tier": "local"
+    },
+    {
+      "provider": "ollama-local",
+      "id": "qwen3:8b",
+      "route": "ollama-local/qwen3:8b",
+      "tier": "local"
+    },
+    {
+      "provider": "ollama-local",
+      "id": "llama3.2:1b",
+      "route": "ollama-local/llama3.2:1b",
+      "tier": "local"
+    },
+    {
+      "provider": "ollama-local",
+      "id": "llama3.2:3b",
+      "route": "ollama-local/llama3.2:3b",
+      "tier": "local"
+    },
+    {
+      "provider": "ollama-local",
+      "id": "gemma3:1b",
+      "route": "ollama-local/gemma3:1b",
+      "tier": "local"
+    },
+    {
+      "provider": "ollama-local",
+      "id": "gemma3:4b",
+      "route": "ollama-local/gemma3:4b",
+      "tier": "local"
+    },
+    {
+      "provider": "ollama-local",
+      "id": "gemma3:12b",
+      "route": "ollama-local/gemma3:12b",
+      "tier": "local"
+    },
+    {
+      "provider": "ollama-local",
+      "id": "gemma3:27b",
+      "route": "ollama-local/gemma3:27b",
+      "tier": "local"
+    },
+    {
+      "provider": "ollama-local",
+      "id": "gpt-oss:20b",
+      "route": "ollama-local/gpt-oss:20b",
+      "tier": "local"
+    },
+    {
+      "provider": "ollama-local",
+      "id": "gpt-oss:120b",
+      "route": "ollama-local/gpt-oss:120b",
+      "tier": "local"
+    },
+    {
+      "provider": "ollama-local",
+      "id": "qwen2.5-coder:0.5b",
+      "route": "ollama-local/qwen2.5-coder:0.5b",
+      "tier": "local"
+    },
+    {
+      "provider": "ollama-local",
+      "id": "qwen2.5-coder:1.5b",
+      "route": "ollama-local/qwen2.5-coder:1.5b",
+      "tier": "local"
+    },
+    {
+      "provider": "ollama-local",
+      "id": "qwen2.5-coder:3b",
+      "route": "ollama-local/qwen2.5-coder:3b",
+      "tier": "local"
+    },
+    {
+      "provider": "ollama-local",
+      "id": "qwen2.5-coder:7b",
+      "route": "ollama-local/qwen2.5-coder:7b",
+      "tier": "local"
+    },
+    {
+      "provider": "ollama-local",
+      "id": "deepseek-r1:1.5b",
+      "route": "ollama-local/deepseek-r1:1.5b",
+      "tier": "local"
+    },
+    {
+      "provider": "ollama-local",
+      "id": "deepseek-r1:7b",
+      "route": "ollama-local/deepseek-r1:7b",
+      "tier": "local"
+    },
+    {
+      "provider": "ollama-local",
+      "id": "deepseek-r1:8b",
+      "route": "ollama-local/deepseek-r1:8b",
+      "tier": "local"
+    },
+    {
+      "provider": "ollama-local",
+      "id": "deepseek-r1:14b",
+      "route": "ollama-local/deepseek-r1:14b",
+      "tier": "local"
     }
   ],
+  "feeds": {
+    "openrouter": {
+      "url": "https://openrouter.ai/api/v1/models",
+      "checked": "2026-12-21",
+      "stale": false
+    },
+    "kilo-gateway": {
+      "url": "https://ai-gateway.kilo.ai/api/v1/models",
+      "checked": "2026-12-21",
+      "stale": false
+    },
+    "vercel-ai-gateway": {
+      "url": "https://vercel.com/ai-gateway/models?freeTier=true",
+      "checked": "2026-12-21",
+      "stale": false
+    }
+  },
   "openRouterChecked": "2026-12-21",
   "stale": false,
   "reviewed": "2026-12-21",
