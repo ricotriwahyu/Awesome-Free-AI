@@ -6,7 +6,7 @@ Compare free AI services and local alternatives for coding, creative work, resea
 
 ![Directory preview](preview.png)
 
-**112 resources** across **22 categories** · Updated 2026-12-21 UTC
+**112 resources** across **22 categories** · Updated 2026-12-22 UTC
 
 **Quick filters:** [Offline after setup](https://ricotriwahyu.github.io/Awesome-Free-AI/?filter=offline) · [Free API](https://ricotriwahyu.github.io/Awesome-Free-AI/?filter=freeApi) · [Bring a model](https://ricotriwahyu.github.io/Awesome-Free-AI/?filter=bringModel) · [Hosted](https://ricotriwahyu.github.io/Awesome-Free-AI/?filter=hosted)
 

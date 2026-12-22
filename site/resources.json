@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "items": [
     {
       "name": "Claude",
@@ -18,8 +18,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Gemini API",
@@ -38,8 +38,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Ollama",
@@ -58,8 +58,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "GitHub Copilot",
@@ -78,8 +78,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Hugging Face Spaces",
@@ -98,8 +98,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "ComfyUI",
@@ -118,8 +118,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "ChatGPT",
@@ -138,8 +138,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Grammarly",
@@ -158,8 +158,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "OpenRouter",
@@ -178,8 +178,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "GroqCloud",
@@ -198,8 +198,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Workers AI",
@@ -218,8 +218,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Jan",
@@ -238,8 +238,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "llama.cpp",
@@ -258,8 +258,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "GPT4All",
@@ -278,8 +278,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Aider",
@@ -298,8 +298,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Continue",
@@ -318,8 +318,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Mistral Vibe",
@@ -338,8 +338,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Google Colab",
@@ -358,8 +358,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "InvokeAI",
@@ -378,8 +378,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Upscayl",
@@ -398,8 +398,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Diffusers",
@@ -418,8 +418,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "ElevenLabs",
@@ -438,8 +438,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Whisper",
@@ -458,8 +458,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "whisper.cpp",
@@ -478,8 +478,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "faster-whisper",
@@ -498,8 +498,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Docling",
@@ -518,8 +518,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "PaddleOCR",
@@ -538,8 +538,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "MarkItDown",
@@ -558,8 +558,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Transformers",
@@ -578,8 +578,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "PyTorch",
@@ -598,8 +598,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "MLX",
@@ -618,8 +618,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Gradio",
@@ -638,8 +638,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "vLLM",
@@ -658,8 +658,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Semantic Scholar",
@@ -678,8 +678,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Elicit",
@@ -698,8 +698,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "ResearchRabbit",
@@ -718,8 +718,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Tavily",
@@ -738,8 +738,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Firecrawl",
@@ -758,8 +758,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "DeepL Translator",
@@ -778,8 +778,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Argos Translate",
@@ -798,8 +798,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "LibreTranslate",
@@ -818,8 +818,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "CTranslate2",
@@ -838,8 +838,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Napkin AI",
@@ -858,8 +858,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "v0",
@@ -878,8 +878,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Bolt",
@@ -898,8 +898,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Langflow",
@@ -918,8 +918,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Flowise",
@@ -938,8 +938,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Runway",
@@ -958,8 +958,8 @@
       "oneTime": true,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Kapwing",
@@ -978,8 +978,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Video2X",
@@ -998,8 +998,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Wan 2.1",
@@ -1018,8 +1018,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "LTX-Video",
@@ -1038,8 +1038,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Open-Sora",
@@ -1058,8 +1058,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Suno",
@@ -1078,8 +1078,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "AudioCraft",
@@ -1098,8 +1098,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "ACE-Step",
@@ -1118,8 +1118,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Basic Pitch",
@@ -1138,8 +1138,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Kokoro",
@@ -1158,8 +1158,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Piper",
@@ -1178,8 +1178,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Silero VAD",
@@ -1198,8 +1198,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Tesseract",
@@ -1218,8 +1218,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "OCRmyPDF",
@@ -1238,8 +1238,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "EasyOCR",
@@ -1258,8 +1258,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "olmOCR",
@@ -1278,8 +1278,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Real-ESRGAN",
@@ -1298,8 +1298,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "rembg",
@@ -1318,8 +1318,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Segment Anything",
@@ -1338,8 +1338,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "CLIP",
@@ -1358,8 +1358,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "BasicSR",
@@ -1378,8 +1378,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "LibreChat",
@@ -1398,8 +1398,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "AnythingLLM",
@@ -1418,8 +1418,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Khoj",
@@ -1438,8 +1438,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "llamafile",
@@ -1458,8 +1458,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "MLX LM",
@@ -1478,8 +1478,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "LLM CLI",
@@ -1498,8 +1498,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "OpenCode",
@@ -1518,8 +1518,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Cline",
@@ -1538,8 +1538,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Qwen Code",
@@ -1558,8 +1558,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "llama.vim",
@@ -1578,8 +1578,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "smolagents",
@@ -1598,8 +1598,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "LangGraph",
@@ -1618,8 +1618,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "CrewAI",
@@ -1638,8 +1638,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Pydantic AI",
@@ -1658,8 +1658,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Semantic Kernel",
@@ -1678,8 +1678,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "LlamaIndex",
@@ -1698,8 +1698,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Haystack",
@@ -1718,8 +1718,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Sentence Transformers",
@@ -1738,8 +1738,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "deepset Cloud",
@@ -1758,8 +1758,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Qdrant Cloud",
@@ -1778,8 +1778,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "FAISS",
@@ -1798,8 +1798,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Milvus",
@@ -1818,8 +1818,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "pgvector",
@@ -1838,8 +1838,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "LanceDB",
@@ -1858,8 +1858,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Weaviate",
@@ -1878,8 +1878,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Weights & Biases",
@@ -1898,8 +1898,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "MLflow",
@@ -1918,8 +1918,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Ragas",
@@ -1938,8 +1938,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "LM Evaluation Harness",
@@ -1958,8 +1958,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Langfuse",
@@ -1978,8 +1978,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Unsloth",
@@ -1998,8 +1998,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "LLaMA Factory",
@@ -2018,8 +2018,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "PEFT",
@@ -2038,8 +2038,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "TRL",
@@ -2058,8 +2058,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Axolotl",
@@ -2078,8 +2078,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "LangChain",
@@ -2098,8 +2098,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Transformers.js",
@@ -2118,8 +2118,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "TensorFlow",
@@ -2138,8 +2138,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Keras",
@@ -2158,8 +2158,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "JAX",
@@ -2178,8 +2178,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "ONNX Runtime",
@@ -2198,8 +2198,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "spaCy",
@@ -2218,8 +2218,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     },
     {
       "name": "Hugging Face Datasets",
@@ -2238,8 +2238,8 @@
       "oneTime": false,
       "added": "2026-12-21",
       "status": 200,
-      "checked": "2026-12-21",
-      "lastReachable": "2026-12-21"
+      "checked": "2026-12-22",
+      "lastReachable": "2026-12-22"
     }
   ],
   "removed": []
