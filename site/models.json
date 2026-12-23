@@ -240,6 +240,16 @@
     },
     {
       "provider": "openrouter",
+      "id": "particle-ai/particle-1:free",
+      "route": "openrouter/particle-ai/particle-1:free",
+      "tier": "free",
+      "context": 1048576,
+      "tools": true,
+      "reasoning": true,
+      "vision": true
+    },
+    {
+      "provider": "openrouter",
       "id": "prime-intellect/intellect-4:free",
       "route": "openrouter/prime-intellect/intellect-4:free",
       "tier": "free",
@@ -256,16 +266,6 @@
       "context": 262144,
       "tools": true,
       "reasoning": true,
-      "vision": false
-    },
-    {
-      "provider": "openrouter",
-      "id": "scaledown/toolcall-fast:free",
-      "route": "openrouter/scaledown/toolcall-fast:free",
-      "tier": "free",
-      "context": 100000,
-      "tools": true,
-      "reasoning": false,
       "vision": false
     },
     {
@@ -380,6 +380,16 @@
     },
     {
       "provider": "kilo-gateway",
+      "id": "particle-ai/particle-1:free",
+      "route": "kgw/particle-ai/particle-1:free",
+      "tier": "free",
+      "context": 1048576,
+      "tools": true,
+      "reasoning": true,
+      "vision": true
+    },
+    {
+      "provider": "kilo-gateway",
       "id": "prime-intellect/intellect-4:free",
       "route": "kgw/prime-intellect/intellect-4:free",
       "tier": "free",
@@ -406,16 +416,6 @@
       "context": 1048576,
       "tools": true,
       "reasoning": true,
-      "vision": false
-    },
-    {
-      "provider": "kilo-gateway",
-      "id": "scaledown/toolcall-fast:free",
-      "route": "kgw/scaledown/toolcall-fast:free",
-      "tier": "free",
-      "context": 100000,
-      "tools": true,
-      "reasoning": false,
       "vision": false
     },
     {
@@ -877,6 +877,48 @@
       "vision": false,
       "reasoning": true,
       "context": 163842
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "deepseek/deepseek-v4.1-flash",
+      "route": "vercel/deepseek/deepseek-v4.1-flash",
+      "tier": "monthly",
+      "rates": [
+        0.04,
+        0.3
+      ],
+      "tools": true,
+      "vision": true,
+      "reasoning": true,
+      "context": 1048576
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "deepseek/deepseek-v4.1-flash-1017",
+      "route": "vercel/deepseek/deepseek-v4.1-flash-1017",
+      "tier": "monthly",
+      "rates": [
+        0.05,
+        0.294
+      ],
+      "tools": true,
+      "vision": true,
+      "reasoning": true,
+      "context": 1048576
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "deepseek/deepseek-v4.1-flash-1214",
+      "route": "vercel/deepseek/deepseek-v4.1-flash-1214",
+      "tier": "monthly",
+      "rates": [
+        0.05,
+        0.22
+      ],
+      "tools": true,
+      "vision": true,
+      "reasoning": true,
+      "context": 1048576
     },
     {
       "provider": "vercel-ai-gateway",
@@ -2703,21 +2745,21 @@
   "feeds": {
     "openrouter": {
       "url": "https://openrouter.ai/api/v1/models",
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
       "stale": false
     },
     "kilo-gateway": {
       "url": "https://ai-gateway.kilo.ai/api/v1/models",
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
       "stale": false
     },
     "vercel-ai-gateway": {
       "url": "https://vercel.com/ai-gateway/models?freeTier=true",
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
       "stale": false
     }
   },
-  "openRouterChecked": "2026-12-22",
+  "openRouterChecked": "2026-12-23",
   "stale": false,
   "reviewed": "2026-12-21",
   "registry": "https://github.com/decolua/9router/blob/master/open-sse/providers/registry/"

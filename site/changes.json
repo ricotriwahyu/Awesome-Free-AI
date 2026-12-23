@@ -1,5 +1,54 @@
 [
   {
+    "route": "kgw/particle-ai/particle-1:free",
+    "provider": "kilo-gateway",
+    "from": null,
+    "to": "free",
+    "at": "2026-12-23T11:49:07+00:00"
+  },
+  {
+    "route": "kgw/scaledown/toolcall-fast:free",
+    "provider": "kilo-gateway",
+    "from": "free",
+    "to": null,
+    "at": "2026-12-23T11:49:07+00:00"
+  },
+  {
+    "route": "openrouter/particle-ai/particle-1:free",
+    "provider": "openrouter",
+    "from": null,
+    "to": "free",
+    "at": "2026-12-23T11:49:07+00:00"
+  },
+  {
+    "route": "openrouter/scaledown/toolcall-fast:free",
+    "provider": "openrouter",
+    "from": "free",
+    "to": null,
+    "at": "2026-12-23T11:49:07+00:00"
+  },
+  {
+    "route": "vercel/deepseek/deepseek-v4.1-flash",
+    "provider": "vercel-ai-gateway",
+    "from": null,
+    "to": "monthly",
+    "at": "2026-12-23T11:49:07+00:00"
+  },
+  {
+    "route": "vercel/deepseek/deepseek-v4.1-flash-1017",
+    "provider": "vercel-ai-gateway",
+    "from": null,
+    "to": "monthly",
+    "at": "2026-12-23T11:49:07+00:00"
+  },
+  {
+    "route": "vercel/deepseek/deepseek-v4.1-flash-1214",
+    "provider": "vercel-ai-gateway",
+    "from": null,
+    "to": "monthly",
+    "at": "2026-12-23T11:49:07+00:00"
+  },
+  {
     "route": "cerebras/gpt-oss-120b",
     "provider": "cerebras",
     "from": null,
