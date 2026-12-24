@@ -2108,6 +2108,20 @@
       "tools": true,
       "vision": true,
       "reasoning": true,
+      "context": 262144
+    },
+    {
+      "provider": "vercel-ai-gateway",
+      "id": "tencent/hy4.1-flash",
+      "route": "vercel/tencent/hy4.1-flash",
+      "tier": "monthly",
+      "rates": [
+        0.07,
+        0.281
+      ],
+      "tools": true,
+      "vision": true,
+      "reasoning": true,
       "context": 1024000
     },
     {
@@ -2745,21 +2759,21 @@
   "feeds": {
     "openrouter": {
       "url": "https://openrouter.ai/api/v1/models",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "stale": false
     },
     "kilo-gateway": {
       "url": "https://ai-gateway.kilo.ai/api/v1/models",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "stale": false
     },
     "vercel-ai-gateway": {
       "url": "https://vercel.com/ai-gateway/models?freeTier=true",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "stale": false
     }
   },
-  "openRouterChecked": "2026-12-23",
+  "openRouterChecked": "2026-12-24",
   "stale": false,
   "reviewed": "2026-12-21",
   "registry": "https://github.com/decolua/9router/blob/master/open-sse/providers/registry/"

@@ -1,5 +1,12 @@
 [
   {
+    "route": "vercel/tencent/hy4.1-flash",
+    "provider": "vercel-ai-gateway",
+    "from": null,
+    "to": "monthly",
+    "at": "2026-12-24T11:56:16+00:00"
+  },
+  {
     "route": "kgw/particle-ai/particle-1:free",
     "provider": "kilo-gateway",
     "from": null,
