@@ -1,5 +1,12 @@
 [
   {
+    "route": "vercel/moonshotai/kimi-k2.7-code",
+    "provider": "vercel-ai-gateway",
+    "from": "monthly",
+    "to": null,
+    "at": "2026-12-25T11:46:51+00:00"
+  },
+  {
     "route": "vercel/tencent/hy4.1-flash",
     "provider": "vercel-ai-gateway",
     "from": null,

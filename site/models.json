@@ -1454,20 +1454,6 @@
     },
     {
       "provider": "vercel-ai-gateway",
-      "id": "moonshotai/kimi-k2.7-code",
-      "route": "vercel/moonshotai/kimi-k2.7-code",
-      "tier": "monthly",
-      "rates": [
-        0.95,
-        4.0
-      ],
-      "tools": true,
-      "vision": true,
-      "reasoning": true,
-      "context": 256000
-    },
-    {
-      "provider": "vercel-ai-gateway",
       "id": "morph/morph-v3-fast",
       "route": "vercel/morph/morph-v3-fast",
       "tier": "monthly",
@@ -2759,21 +2745,21 @@
   "feeds": {
     "openrouter": {
       "url": "https://openrouter.ai/api/v1/models",
-      "checked": "2026-12-24",
+      "checked": "2026-12-25",
       "stale": false
     },
     "kilo-gateway": {
       "url": "https://ai-gateway.kilo.ai/api/v1/models",
-      "checked": "2026-12-24",
+      "checked": "2026-12-25",
       "stale": false
     },
     "vercel-ai-gateway": {
       "url": "https://vercel.com/ai-gateway/models?freeTier=true",
-      "checked": "2026-12-24",
+      "checked": "2026-12-25",
       "stale": false
     }
   },
-  "openRouterChecked": "2026-12-24",
+  "openRouterChecked": "2026-12-25",
   "stale": false,
   "reviewed": "2026-12-21",
   "registry": "https://github.com/decolua/9router/blob/master/open-sse/providers/registry/"
