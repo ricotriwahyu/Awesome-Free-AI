@@ -1,5 +1,37 @@
 [
   {
+    "route": "vercel/amazon/ergo-1.0",
+    "provider": "vercel-ai-gateway",
+    "from": "monthly",
+    "to": "monthly",
+    "note": "Rates per million input/output tokens: [0.765, 2.295] → [0.765, 2.1]",
+    "at": "2026-12-27T11:26:41+00:00"
+  },
+  {
+    "route": "vercel/deepseek/deepseek-v4.1-flash",
+    "provider": "vercel-ai-gateway",
+    "from": "monthly",
+    "to": "monthly",
+    "note": "Rates per million input/output tokens: [0.04, 0.3] → [0.04, 0.2]",
+    "at": "2026-12-27T11:26:41+00:00"
+  },
+  {
+    "route": "vercel/deepseek/deepseek-v4.1-flash-1017",
+    "provider": "vercel-ai-gateway",
+    "from": "monthly",
+    "to": "monthly",
+    "note": "Rates per million input/output tokens: [0.05, 0.294] → [0.05, 0.23]",
+    "at": "2026-12-27T11:26:41+00:00"
+  },
+  {
+    "route": "vercel/tencent/hy4.1-flash",
+    "provider": "vercel-ai-gateway",
+    "from": "monthly",
+    "to": "monthly",
+    "note": "Rates per million input/output tokens: [0.07, 0.281] → [0.056, 0.2248]",
+    "at": "2026-12-27T11:26:41+00:00"
+  },
+  {
     "route": "vercel/moonshotai/kimi-k2.7-code",
     "provider": "vercel-ai-gateway",
     "from": "monthly",

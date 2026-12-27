@@ -731,7 +731,7 @@
       "tier": "monthly",
       "rates": [
         0.765,
-        2.295
+        2.1
       ],
       "tools": true,
       "vision": false,
@@ -885,7 +885,7 @@
       "tier": "monthly",
       "rates": [
         0.04,
-        0.3
+        0.2
       ],
       "tools": true,
       "vision": true,
@@ -899,7 +899,7 @@
       "tier": "monthly",
       "rates": [
         0.05,
-        0.294
+        0.23
       ],
       "tools": true,
       "vision": true,
@@ -2102,13 +2102,13 @@
       "route": "vercel/tencent/hy4.1-flash",
       "tier": "monthly",
       "rates": [
-        0.07,
-        0.281
+        0.056,
+        0.2248
       ],
       "tools": true,
       "vision": true,
       "reasoning": true,
-      "context": 1024000
+      "context": 1048576
     },
     {
       "provider": "vercel-ai-gateway",
@@ -2745,21 +2745,21 @@
   "feeds": {
     "openrouter": {
       "url": "https://openrouter.ai/api/v1/models",
-      "checked": "2026-12-26",
+      "checked": "2026-12-27",
       "stale": false
     },
     "kilo-gateway": {
       "url": "https://ai-gateway.kilo.ai/api/v1/models",
-      "checked": "2026-12-26",
+      "checked": "2026-12-27",
       "stale": false
     },
     "vercel-ai-gateway": {
       "url": "https://vercel.com/ai-gateway/models?freeTier=true",
-      "checked": "2026-12-26",
+      "checked": "2026-12-27",
       "stale": false
     }
   },
-  "openRouterChecked": "2026-12-26",
+  "openRouterChecked": "2026-12-27",
   "stale": false,
   "reviewed": "2026-12-21",
   "registry": "https://github.com/decolua/9router/blob/master/open-sse/providers/registry/"
