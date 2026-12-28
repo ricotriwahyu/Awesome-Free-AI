@@ -1,5 +1,19 @@
 [
   {
+    "route": "kgw/nvidia/nemotron-3-ultra-550b-a55b:free",
+    "provider": "kilo-gateway",
+    "from": "free",
+    "to": null,
+    "at": "2026-12-28T13:40:26+00:00"
+  },
+  {
+    "route": "vercel/inception/mercury-3",
+    "provider": "vercel-ai-gateway",
+    "from": "monthly",
+    "to": null,
+    "at": "2026-12-28T13:40:26+00:00"
+  },
+  {
     "route": "vercel/amazon/ergo-1.0",
     "provider": "vercel-ai-gateway",
     "from": "monthly",
