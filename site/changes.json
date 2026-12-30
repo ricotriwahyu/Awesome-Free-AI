@@ -1,5 +1,21 @@
 [
   {
+    "route": "vercel/alibaba/qwen4-35b-a3b",
+    "provider": "vercel-ai-gateway",
+    "from": "monthly",
+    "to": "monthly",
+    "note": "Rates per million input/output tokens: [0.06, 0.36] → [0.048, 0.288]",
+    "at": "2026-12-30T12:14:48+00:00"
+  },
+  {
+    "route": "vercel/deepseek/deepseek-v4.1-flash-1017",
+    "provider": "vercel-ai-gateway",
+    "from": "monthly",
+    "to": "monthly",
+    "note": "Rates per million input/output tokens: [0.05, 0.23] → [0.05, 0.1]",
+    "at": "2026-12-30T12:14:48+00:00"
+  },
+  {
     "route": "kgw/nvidia/nemotron-3-ultra-550b-a55b:free",
     "provider": "kilo-gateway",
     "from": "free",
