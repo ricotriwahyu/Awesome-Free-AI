@@ -26,6 +26,7 @@ jobs:
         with:
           python-version: '3.13'
       - run: python -m unittest -v
+      - run: python check_catalog.py
       - name: Refresh directory daily or on demand
         id: catalog
         if: github.event_name != 'schedule' || github.event.schedule == '41 4 * * *'

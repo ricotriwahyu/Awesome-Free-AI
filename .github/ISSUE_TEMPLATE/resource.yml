@@ -18,6 +18,13 @@ body:
     id: change
     attributes:
       label: What should change?
-      description: Include the free limits, card requirements, and date checked.
+      description: Include the free allowance, reset period, card requirements and date checked. No referral links or invite codes.
+    validations:
+      required: true
+  - type: textarea
+    id: affiliation
+    attributes:
+      label: Affiliation
+      description: Disclose ownership, employment, sponsorship or resale. Write None if independent.
     validations:
       required: true
