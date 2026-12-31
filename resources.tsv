@@ -111,3 +111,5 @@ JAX	Frameworks	jax	9eafff	No	Open source	Build accelerated numerical programs wi
 ONNX Runtime	Frameworks	onnx	eeeeee	No	Open source	Run exported inference models on servers or edge devices.	Bring an ONNX model	https://github.com/microsoft/onnxruntime	2026-12-21
 spaCy	Frameworks	spacy	60c7ff	No	Open source	Extract entities, tokenize text and train linguistic pipelines.	Local models · download pipelines	https://github.com/explosion/spaCy	2026-12-21
 Hugging Face Datasets	Frameworks	huggingface	ffca37	No	Open source	Load, transform and stream training datasets in Python.	Data licenses and storage vary	https://github.com/huggingface/datasets	2026-12-21
+
+Seb AI	Assistants	seb-ai	000000	No	Hosted	Free AI chat by Seb AI Inc, no sign-up; free models S1 Mini/S1/S1 Pro/S2/Coder/S3, premium S4/S4.1, tools+reasoning supported, all models trained by Seb AI Inc; Seb AI Studio https://sebaioffical.lovable.app/webstudio and API https://sebaioffical.lovable.app/api/sebaiapi	Free chat, no sign-up	https://sebaioffical.lovable.app	2026-12-31
