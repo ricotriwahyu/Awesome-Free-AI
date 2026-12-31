@@ -1,5 +1,12 @@
 [
   {
+    "route": "vercel/scaledown/toolcall",
+    "provider": "vercel-ai-gateway",
+    "from": "free",
+    "to": "monthly",
+    "at": "2026-12-31T12:43:01+00:00"
+  },
+  {
     "route": "vercel/alibaba/qwen4-35b-a3b",
     "provider": "vercel-ai-gateway",
     "from": "monthly",
