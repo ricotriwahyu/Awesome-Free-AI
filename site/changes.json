@@ -1,5 +1,28 @@
 [
   {
+    "route": "vercel/deepseek/deepseek-v4.1-flash-1017",
+    "provider": "vercel-ai-gateway",
+    "from": "monthly",
+    "to": "monthly",
+    "note": "Rates per million input/output tokens: [0.05, 0.1] → [0.05, 0.106]",
+    "at": "2027-01-01T13:10:42+00:00"
+  },
+  {
+    "route": "vercel/deepseek/deepseek-v4.1-flash-1214",
+    "provider": "vercel-ai-gateway",
+    "from": "monthly",
+    "to": "monthly",
+    "note": "Rates per million input/output tokens: [0.05, 0.22] → [0.05, 0.161]",
+    "at": "2027-01-01T13:10:42+00:00"
+  },
+  {
+    "route": "vercel/mistral/codestral",
+    "provider": "vercel-ai-gateway",
+    "from": "monthly",
+    "to": null,
+    "at": "2027-01-01T13:10:42+00:00"
+  },
+  {
     "route": "vercel/scaledown/toolcall",
     "provider": "vercel-ai-gateway",
     "from": "free",
