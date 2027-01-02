@@ -350,6 +350,16 @@
     },
     {
       "provider": "kilo-gateway",
+      "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "route": "kgw/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "tier": "free",
+      "context": 1000000,
+      "tools": true,
+      "reasoning": true,
+      "vision": false
+    },
+    {
+      "provider": "kilo-gateway",
       "id": "nvidia/nemotron-3.5-lightning:free",
       "route": "kgw/nvidia/nemotron-3.5-lightning:free",
       "tier": "free",
@@ -879,7 +889,7 @@
       "tier": "monthly",
       "rates": [
         0.05,
-        0.106
+        0.23
       ],
       "tools": true,
       "vision": true,
@@ -2711,21 +2721,21 @@
   "feeds": {
     "openrouter": {
       "url": "https://openrouter.ai/api/v1/models",
-      "checked": "2027-01-01",
+      "checked": "2027-01-02",
       "stale": false
     },
     "kilo-gateway": {
       "url": "https://ai-gateway.kilo.ai/api/v1/models",
-      "checked": "2027-01-01",
+      "checked": "2027-01-02",
       "stale": false
     },
     "vercel-ai-gateway": {
       "url": "https://vercel.com/ai-gateway/models?freeTier=true",
-      "checked": "2027-01-01",
+      "checked": "2027-01-02",
       "stale": false
     }
   },
-  "openRouterChecked": "2027-01-01",
+  "openRouterChecked": "2027-01-02",
   "stale": false,
   "reviewed": "2026-12-21",
   "registry": "https://github.com/decolua/9router/blob/master/open-sse/providers/registry/"
